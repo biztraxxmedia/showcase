@@ -5,6 +5,55 @@
   },
   "clients": [
     {
+      "id": "anchor-auto",
+      "name": "Anchor Auto Sales",
+      "slug": "anchor-auto",
+      "logo": "assets/anchor-auto/logo.jpg",
+      "theme": "anc",
+      "videos": [
+        {
+          "id": "holiday-santa",
+          "title": "Santa Traded the Sleigh",
+          "description": "The reindeer just got replaced. A holiday spot for Anchor Auto Sales.",
+          "duration": 26,
+          "formats": {
+            "widescreen": {
+              "src": "videos/anchor-auto/holiday-santa-16x9.mp4",
+              "poster": "posters/anchor-auto/holiday-santa-16x9.jpg"
+            }
+          }
+        },
+        {
+          "id": "nutcracker",
+          "title": "The Nutcracker Carolers",
+          "description": "Three nutcrackers sing Anchor Auto Sales a Christmas carol.",
+          "duration": 13,
+          "formats": {
+            "widescreen": {
+              "src": "videos/anchor-auto/nutcracker-16x9.mp4",
+              "poster": "posters/anchor-auto/nutcracker-16x9.jpg"
+            }
+          }
+        },
+        {
+          "id": "no-pressure-keys",
+          "title": "No Pressure Keys",
+          "description": "A holiday lyric video. Wide for YouTube and Facebook, tall for stories and reels.",
+          "duration": 41,
+          "formats": {
+            "widescreen": {
+              "src": "videos/anchor-auto/no-pressure-keys-16x9.mp4",
+              "poster": "posters/anchor-auto/no-pressure-keys-16x9.jpg"
+            },
+            "vertical": {
+              "src": "videos/anchor-auto/no-pressure-keys-9x16.mp4",
+              "poster": "posters/anchor-auto/no-pressure-keys-9x16.jpg"
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "dog-gone-classy",
       "name": "Dog Gone Classy",
       "slug": "dog-gone-classy",

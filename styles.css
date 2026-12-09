@@ -293,3 +293,24 @@ body.iw .iw-art-thumb {
   border: 2px solid #1e36c4;
   box-shadow: 0 0 0 1px rgba(244, 208, 86, 0.55);
 }
+
+/* ANC — Anchor Auto Sales holiday: navy, red, gold */
+body.anc {
+  --bg: #0b1733;
+  --ink: #f6f1e6;
+  --muted: #c9b98f;
+  --line: #24365f;
+  --card: #12224a;
+  --lime: #f0c96a;
+  background: radial-gradient(1200px 600px at 50% -10%, #1d3270 0%, #0b1733 60%) fixed, #0b1733;
+  color: var(--ink);
+}
+body.anc .page-head h1, body.anc .video-card h2, body.anc .qr-section h2 { font-family: "Alfa Slab One", Georgia, serif; font-weight: 400; letter-spacing: .02em; }
+body.anc .page-head h1 { color: #fff; text-shadow: 0 2px 0 #c8102e; }
+body.anc .page-head .logo { width: min(260px, 62vw); border-radius: 16px; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+body.anc .back { color: var(--muted); }
+body.anc .toggle { background: #0b1733; border-color: var(--line); }
+body.anc .toggle button { color: var(--ink); }
+body.anc .toggle button[aria-pressed="true"] { background: #c8102e; color: #fff; }
+body.anc .qr-card { background: var(--card); border-color: var(--line); color: var(--ink); }
+body.anc .qr-card img { background: transparent; }
