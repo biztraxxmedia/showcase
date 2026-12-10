@@ -587,9 +587,9 @@
         },
         {
           "id": "vertical-18s-voiceover",
-          "title": "18s Vertical",
+          "title": "Vertical Spot",
           "description": "Vertical spot with voiceover.",
-          "duration": 18,
+          "duration": 23,
           "featured": true,
           "formats": {
             "vertical": {
