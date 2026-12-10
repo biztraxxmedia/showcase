@@ -525,6 +525,80 @@
           }
         }
       ]
+    },
+    {
+      "id": "crispy-clean-tattoos",
+      "name": "Crispy Clean Tattoos",
+      "slug": "crispy-clean-tattoos",
+      "logo": "assets/crispy-clean-tattoos/logo.webp",
+      "theme": "crispy",
+      "videos": [
+        {
+          "id": "punk-holiday",
+          "title": "Punk Holiday Commercial",
+          "description": "Scribble-punk holiday spot with voiceover and music.",
+          "duration": 20,
+          "featured": true,
+          "formats": {
+            "widescreen": {
+              "src": "videos/crispy-clean-tattoos/punk-holiday.mp4",
+              "poster": "posters/crispy-clean-tattoos/punk-holiday.jpg"
+            }
+          }
+        },
+        {
+          "id": "feeling-lucky",
+          "title": "Feeling Lucky",
+          "description": "Concept A.",
+          "duration": 24,
+          "featured": true,
+          "formats": {
+            "widescreen": {
+              "src": "videos/crispy-clean-tattoos/feeling-lucky.mp4",
+              "poster": "posters/crispy-clean-tattoos/feeling-lucky.jpg"
+            }
+          }
+        },
+        {
+          "id": "ink-with-an-edge",
+          "title": "Ink With An Edge",
+          "description": "Concept B.",
+          "duration": 24,
+          "featured": true,
+          "formats": {
+            "widescreen": {
+              "src": "videos/crispy-clean-tattoos/ink-with-an-edge.mp4",
+              "poster": "posters/crispy-clean-tattoos/ink-with-an-edge.jpg"
+            }
+          }
+        },
+        {
+          "id": "your-story-on-your-skin",
+          "title": "Your Story On Your Skin",
+          "description": "Concept C.",
+          "duration": 24,
+          "featured": true,
+          "formats": {
+            "widescreen": {
+              "src": "videos/crispy-clean-tattoos/your-story-on-your-skin.mp4",
+              "poster": "posters/crispy-clean-tattoos/your-story-on-your-skin.jpg"
+            }
+          }
+        },
+        {
+          "id": "vertical-18s-voiceover",
+          "title": "18s Vertical",
+          "description": "Vertical spot with voiceover.",
+          "duration": 18,
+          "featured": true,
+          "formats": {
+            "vertical": {
+              "src": "videos/crispy-clean-tattoos/vertical-18s-voiceover.mp4",
+              "poster": "posters/crispy-clean-tattoos/vertical-18s-voiceover.jpg"
+            }
+          }
+        }
+      ]
     }
   ]
 }
