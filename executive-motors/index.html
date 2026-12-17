@@ -185,13 +185,13 @@ footer{padding:10px 0 50px;text-align:center;color:#77777f;font-size:14px}
     <div class="kick"><b></b>Made for you · Holiday 2026</div>
     <img class="logo rect" src="../assets/executive-motors/logo-stacked.png" alt="Executive Motors">
     <h1>Your Holiday <span>Media Package</span></h1>
-    <p class="lede">A brand-new website, jingle videos, hook stingers, three original songs and custom QR codes, all built around Executive Motors and ready to post the day you say go.</p>
+    <p class="lede">A brand-new website, jingle videos, hook stingers, five original songs and custom QR codes, all built around Executive Motors and ready to post the day you say go.</p>
     <p class="addr">1364 S Columbia Ave · Campbellsville, KY · 847-778-5789</p>
     <div class="speed"><i></i><i></i><i></i></div>
     <div class="stats">
       <div class="stat"><b>6</b><span>Commercials</span></div>
       <div class="stat"><b>2</b><span>Hook stingers</span></div>
-      <div class="stat"><b>3</b><span>Custom jingles</span></div>
+      <div class="stat"><b>5</b><span>Custom songs</span></div>
       <div class="stat"><b>6</b><span>QR codes</span></div>
       <div class="stat"><b>1</b><span>New website</span></div>
     </div>
@@ -268,7 +268,7 @@ const ADS=[
 const VIZ=[
  ['stinger-1','Executive Ride Stinger','Stinger','Get your executive ride, with the crest front and center.',7],
  ['stinger-2','Executive Ride Stinger 2','Stinger','The hook again, with a bolder wordmark cut.',6]];
-const TR=[['jingle','The Executive Motors Jingle','For all year'],['christmas-jingle','Christmas Jingle','For the holidays'],['new-years-jingle',"New Year's Jingle",'Ring in the new year']];
+const TR=[['christmas-jingle','Christmas Jingle','For the holidays'],['jingle','The Executive Motors Jingle','For all year'],['executive-ride-scrapbook-song','Get Your Executive Ride','From the scrapbook commercial'],['executive-decisions-harley-song','Executive Decisions','From the Executive Decisions commercial'],['new-years-jingle',"New Year's Jingle",'Ring in the new year']];
 const fmt=s=>s>=60?Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'):'0:'+String(Math.round(s)).padStart(2,'0');
 const card=([id,t,k,d,s])=>`<button class="card" type="button" data-v="${id}" data-t="${t}" aria-label="Play ${t}"><div class="ph"><img src="${P+id}.jpg" alt="" loading="eager"><video muted playsinline loop preload="none" data-src="${V+id}.mp4"></video><span class="kind${k==='Stinger'?' s':''}">${k}</span><span class="dur">${fmt(s)}</span><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><div class="meta"><h3>${t}</h3><p>${d}</p></div></div></button>`;
 document.getElementById('g1').innerHTML=ADS.map(card).join('');
@@ -298,7 +298,7 @@ tracks.querySelectorAll('.trk').forEach(el=>{const id=el.dataset.a,a=new Audio(A
   a.ontimeupdate=()=>{const p=a.duration?a.currentTime/a.duration:0;bars.forEach((x,i)=>x.classList.toggle('p',i/bars.length<p));tm.textContent=fmt(a.currentTime)};
   el.querySelector('.bars').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();const go=()=>{a.currentTime=(e.clientX-r.left)/r.width*a.duration};if(a.duration)go();else{a.addEventListener('loadedmetadata',go,{once:true});stopAll(id);bg.pause();a.play()}}});
 /* soft background jingle: starts on first tap/scroll, low volume, fades in, mute button */
-const bg=new Audio(A+'jingle.mp3');bg.loop=true;bg.volume=0;let muted=false,started=false;
+const LIST=TR.map(t=>t[0]);let ti=0;const bg=new Audio(A+LIST[0]+'.mp3');bg.volume=0;bg.addEventListener('ended',()=>{ti=(ti+1)%LIST.length;bg.src=A+LIST[ti]+'.mp3';bg.play().catch(()=>{})});let muted=false,started=false;
 const snd=document.getElementById('snd'),ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',ICON_OFF=snd.innerHTML;
 function fadeIn(){let v=0;const t=setInterval(()=>{v=Math.min(.18,v+.01);bg.volume=v;if(v>=.18)clearInterval(t)},120)}
 function startBg(){if(started||muted)return;started=true;bg.play().then(()=>{snd.innerHTML=ICON_ON;fadeIn()}).catch(()=>{started=false})}
