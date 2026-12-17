@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Executive Motors · Your Holiday Media Package</title>
+<meta name="description" content="Jingle videos, hook stingers, custom jingles and QR codes made for Executive Motors in Campbellsville, KY.">
+<meta property="og:title" content="Executive Motors · Your Holiday Media Package">
+<meta property="og:image" content="../assets/executive-motors/logo-wide.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ffffff;--red2:#ffffff;--deep:#2a2a2e;--ink:#0d0d0f;--char:#18181b;--char2:#222226;--silver:#c9c9cc;--silver2:#e9e9ec;--white:#fff;--mute:#a9a9b0;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Barlow,system-ui,sans-serif;color:var(--white);background:var(--ink);min-height:100vh;overflow-x:hidden;line-height:1.5}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(60% 40% at 50% -5%,rgba(255,255,255,.12),transparent 70%),
+ radial-gradient(40% 30% at 100% 40%,rgba(255,255,255,.05),transparent 70%),
+ radial-gradient(40% 30% at 0% 75%,rgba(255,255,255,.05),transparent 70%),
+ linear-gradient(180deg,#141416 0%,#0d0d0f 60%,#0a0a0b 100%)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* speed lines (from the logo) */
+.speed{display:flex;flex-direction:column;gap:7px;align-items:center;margin:0 auto}
+.speed i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,transparent,var(--silver2) 18%,var(--silver2) 82%,transparent)}
+.speed i:nth-child(1){width:100%}.speed i:nth-child(2){width:78%}.speed i:nth-child(3){width:56%}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(13,13,15,.72);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.top img{height:40px;border-radius:6px}
+.top nav{margin-left:auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{font:700 15px "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase;color:#ddd;text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.top nav a:hover{background:rgba(255,255,255,.08)}
+.snd{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer}
+.snd svg{width:20px;height:20px}
+/* hero */
+.hero{padding:56px 0 30px;text-align:center;position:relative}
+.hero .kick{display:inline-flex;align-items:center;gap:10px;font:800 15px "Barlow Condensed";letter-spacing:.28em;text-transform:uppercase;color:var(--silver);padding:8px 16px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.04)}
+.hero .kick b{width:8px;height:8px;border-radius:50%;background:var(--red2);box-shadow:0 0 12px var(--red2)}
+.hero .logo.rect{width:min(560px,88%);border-radius:22px;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 30px 60px rgba(0,0,0,.6);filter:none}
+.hero .logo{width:min(640px,92%);margin:26px auto 6px;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6));animation:pop .9s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes pop{from{transform:scale(.86) translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.hero h1{font:400 clamp(44px,8vw,96px)/.92 Cinzel,serif;letter-spacing:.01em;text-transform:uppercase;margin-top:18px;text-shadow:4px 4px 0 #000}
+.hero h1 span{color:var(--red2);-webkit-text-stroke:2px #000;paint-order:stroke fill}
+.hero p.lede{max-width:660px;margin:14px auto 0;font-size:clamp(17px,2.2vw,20px);color:#d7d7dc}
+.hero .addr{margin-top:10px;color:var(--mute);font-weight:600}
+.hero .speed{width:min(520px,80%);margin-top:28px}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px auto 0}
+.stat{min-width:150px;padding:14px 18px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line)}
+.stat b{display:block;font:400 40px/1 Cinzel;color:var(--white)}
+.stat b em{font-style:normal;color:var(--red2)}
+.stat span{font:700 14px "Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+/* feature */
+.feature{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:34px;align-items:center;margin:46px 0 10px;padding:28px;border-radius:30px;background:linear-gradient(135deg,rgba(212,32,44,.2),rgba(255,255,255,.03) 55%);border:1px solid rgba(212,32,44,.35);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.feature h2{font:400 clamp(34px,4.6vw,54px)/1 Cinzel;text-transform:uppercase}
+.feature h2 span{color:var(--red2)}
+.feature p{color:#d0d0d6;margin-top:12px;font-size:18px}
+.tag{display:inline-block;font:800 13px "Barlow Condensed";letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--red);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+/* section heads */
+section{padding:56px 0 8px}
+.sh{display:flex;align-items:flex-end;gap:18px;margin-bottom:24px;flex-wrap:wrap}
+.sh h2{font:400 clamp(36px,5vw,58px)/1 Cinzel;text-transform:uppercase;letter-spacing:.01em}
+.sh h2 span{color:var(--red2)}
+.sh p{color:var(--mute);font-size:17px;max-width:520px}
+.sh .speed{width:160px;align-items:flex-start;margin:0 0 10px auto}
+.sh .speed i{height:5px;background:linear-gradient(90deg,var(--red),transparent)}
+/* video cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:20px}
+.card{position:relative;border-radius:22px;overflow:hidden;background:var(--char);border:1px solid var(--line);cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s;text-align:left;color:inherit;font:inherit;padding:0;display:block;width:100%}
+.card:hover,.card:focus-visible{transform:translateY(-6px);border-color:rgba(212,32,44,.7);box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 1px rgba(212,32,44,.5);outline:none}
+.card .ph{position:relative;aspect-ratio:9/16;overflow:hidden;background:#000}
+.card .ph img,.card .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .ph video{opacity:0;transition:opacity .3s}
+.card.peek .ph video{opacity:1}
+.card .ph:after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.85));pointer-events:none}
+.card .play{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(212,32,44,.25),0 12px 30px rgba(0,0,0,.6);z-index:2;transition:transform .25s}
+.card:hover .play{transform:scale(1.1)}
+.card .play svg{width:28px;height:28px;margin-left:4px}
+.card .dur{position:absolute;right:12px;top:12px;z-index:2;font:700 13px "Barlow Condensed";letter-spacing:.06em;background:rgba(0,0,0,.65);padding:4px 9px;border-radius:999px}
+.card .kind{position:absolute;left:12px;top:12px;z-index:2;font:800 12px "Barlow Condensed";letter-spacing:.16em;text-transform:uppercase;background:var(--red);padding:4px 10px;border-radius:999px}
+.card .kind.s{background:#fff;color:#111}
+.card .meta{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px 16px}
+.card h3{font:800 22px/1.05 "Barlow Condensed";text-transform:uppercase;letter-spacing:.02em}
+.card .meta p{font-size:14px;color:#cfcfd5;margin-top:4px}
+/* jingles */
+.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:26px}
+.trk{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line)}
+.trk.on{border-color:rgba(212,32,44,.7);box-shadow:0 0 0 1px rgba(212,32,44,.4),0 12px 30px rgba(212,32,44,.18)}
+.trk button{flex:none;width:56px;height:56px;border-radius:50%;border:0;background:var(--red);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(212,32,44,.35)}
+.trk button svg{width:24px;height:24px}
+.trk .tx{flex:1;min-width:0}
+.trk h4{font:800 21px/1.1 "Barlow Condensed";text-transform:uppercase}
+.trk small{color:var(--mute);font-weight:600}
+.bars{display:flex;gap:3px;align-items:flex-end;height:30px;margin-top:6px;cursor:pointer}
+.bars i{flex:1;background:rgba(255,255,255,.22);border-radius:2px;min-height:3px;transition:background .15s}
+.bars i.p{background:var(--red2)}
+/* website */
+.site{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;align-items:center;padding:26px;border-radius:30px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line)}
+.browser{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 70px rgba(0,0,0,.6);background:#000}
+.browser .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#1d1d21;border-bottom:1px solid var(--line)}
+.browser .bar i{width:11px;height:11px;border-radius:50%;background:#444}.browser .bar i:first-child{background:var(--red)}
+.browser .bar span{margin-left:10px;font:600 13px Barlow;color:#9a9aa2;background:#121214;padding:4px 12px;border-radius:999px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.browser iframe{display:block;width:100%;height:440px;border:0;background:#fff}
+.site h3{font:400 clamp(32px,4vw,48px)/1 Cinzel;text-transform:uppercase}
+.site h3 span{color:var(--red2)}
+.site ul{list-style:none;margin:16px 0 22px;display:grid;gap:9px}
+.site li{display:flex;gap:10px;align-items:flex-start;color:#d6d6dc;font-size:17px}
+.site li:before{content:"";flex:none;width:18px;height:6px;border-radius:4px;background:var(--red2);margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:800 18px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#fff;background:var(--red);padding:14px 22px;border-radius:999px;box-shadow:0 12px 30px rgba(212,32,44,.4);border:0;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.3);box-shadow:none}
+/* qr */
+.qrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,360px));gap:26px;justify-content:center}
+.qrc{display:block;text-decoration:none;color:#fff;text-align:center;transition:transform .25s}
+.qrc:hover{transform:translateY(-6px) rotate(-1deg)}
+.qrc img{width:100%;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+.qrc span{display:inline-block;margin-top:12px;font:800 16px "Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;color:var(--silver)}
+/* cta */
+.cta{margin:70px 0 40px;text-align:center;padding:46px 24px;border-radius:32px;background:linear-gradient(180deg,#d4202c,#8e1119);box-shadow:0 30px 80px rgba(212,32,44,.35);position:relative;overflow:hidden}
+.cta:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-12deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px)}
+.cta>*{position:relative}
+.cta h2{font:400 clamp(40px,6vw,74px)/.95 Cinzel;text-transform:uppercase;text-shadow:4px 4px 0 rgba(0,0,0,.45)}
+.cta p{font-size:19px;margin:12px auto 0;max-width:600px;color:#ffe9ea}
+.cta .ct{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.cta .btn{background:#fff;color:#a3111b;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.cta .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+footer{padding:10px 0 50px;text-align:center;color:#77777f;font-size:14px}
+/* modal player */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:max(16px,env(safe-area-inset-top)) 16px 16px}
+.modal.open{display:flex}
+.modal .box{position:relative;height:min(86vh,980px);aspect-ratio:9/16;max-width:94vw;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 100px rgba(0,0,0,.8)}
+.modal video{width:100%;height:100%;object-fit:contain;background:#000}
+.modal .x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,20,22,.8);color:#fff;font:600 26px Barlow;cursor:pointer;z-index:2}
+.modal .nm{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font:800 16px "Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;color:#bbb;white-space:nowrap}
+@media (max-width:820px){.feature,.site{grid-template-columns:1fr}.feature{padding:20px}.browser iframe{height:360px}.top nav{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.hero h1,.stat b,.feature h2,.sh h2,.site h3,.cta h2{font-weight:900!important;letter-spacing:.02em}
+.hero h1 span,.sh h2 span,.feature h2 span{color:#fff;-webkit-text-stroke:0;text-shadow:0 0 30px rgba(255,255,255,.35)}
+.hero h1{text-shadow:none}
+.hero .logo.rect{border-radius:0;box-shadow:none;width:min(440px,78%)}
+.top img{height:38px;width:auto;border-radius:0}
+.btn{color:#0b0b0c!important;background:#fff!important;box-shadow:0 12px 30px rgba(255,255,255,.15)!important}
+.btn svg{fill:#0b0b0c!important;stroke:#0b0b0c!important}
+.btn.ghost{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important}
+.card .play{background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.18),0 12px 30px rgba(0,0,0,.6)}
+.card .play svg{fill:#0b0b0c}
+.card .kind{background:#fff;color:#0b0b0c}
+.card .kind.s{background:#0b0b0c;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.card:hover,.card:focus-visible{border-color:rgba(255,255,255,.7);box-shadow:0 22px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.5)}
+.trk button{background:#fff;box-shadow:0 8px 20px rgba(255,255,255,.12)}
+.trk button svg{fill:#0b0b0c}
+.trk.on{border-color:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+.bars i.p{background:#fff}.bars i{background:rgba(255,255,255,.18)}
+.sh .speed i{background:linear-gradient(90deg,#fff,transparent)}
+.hero .kick b{background:#fff;box-shadow:0 0 12px #fff}
+.cta{background:linear-gradient(180deg,#1c1c20,#0b0b0c)!important;border:1px solid rgba(255,255,255,.25);box-shadow:0 30px 80px rgba(0,0,0,.6)!important}
+.cta p{color:#d6d6dc}
+.cta .btn{background:#fff!important;color:#0b0b0c!important}
+.qrs{grid-template-columns:repeat(auto-fit,minmax(200px,250px))!important}
+.qrc img{border-radius:18px}
+.qgroup h3{font:800 22px "Barlow Condensed";letter-spacing:.2em;text-transform:uppercase;color:#cfcfd5;margin:6px 0 16px;text-align:center}
+.qgroup+.qgroup{margin-top:34px}
+.feature{background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02) 55%)!important;border-color:rgba(255,255,255,.22)!important}
+.hero .logo.rect{filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))!important}
+.stingers{grid-template-columns:repeat(auto-fill,minmax(232px,280px))}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="../assets/executive-motors/logo-wide.png" alt="Executive Motors">
+  <nav><a href="#videos">Jingle Videos</a><a href="#stingers">Stingers</a><a href="#jingles">Jingles</a><a href="#qr">QR Codes</a><a href="#ask">Get It</a></nav>
+  <button class="snd" id="snd" type="button" aria-label="Play the Executive Motors jingle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M23 9l-6 6M17 9l6 6"/></svg></button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="kick"><b></b>Made for you · Holiday 2026</div>
+    <img class="logo rect" src="../assets/executive-motors/logo-stacked.png" alt="Executive Motors">
+    <h1>Your Holiday <span>Media Package</span></h1>
+    <p class="lede">Jingle videos, hook stingers, three original songs and custom QR codes, all built around Executive Motors and ready to post the day you say go.</p>
+    <p class="addr">1364 S Columbia Ave · Campbellsville, KY · 847-778-5789</p>
+    <div class="speed"><i></i><i></i><i></i></div>
+    <div class="stats">
+      <div class="stat"><b>5</b><span>Jingle videos</span></div>
+      <div class="stat"><b>2</b><span>Hook stingers</span></div>
+      <div class="stat"><b>3</b><span>Custom jingles</span></div>
+      <div class="stat"><b>6</b><span>QR codes</span></div>
+    </div>
+  </div>
+
+  <div class="feature">
+    <button class="card" type="button" data-v="executive-ride-scrapbook" data-t="Get Your Executive Ride" aria-label="Play Get Your Executive Ride">
+      <div class="ph"><img src="../posters/executive-motors/executive-ride-scrapbook.jpg" alt="" loading="eager"><video muted playsinline loop preload="none" data-src="../videos/executive-motors/executive-ride-scrapbook.mp4"></video><span class="kind">Year-round</span><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></div>
+    </button>
+    <div>
+      <span class="tag" style="background:#fff;color:#0b0b0c">Start here</span>
+      <h2>Get Your <span>Executive</span> Ride</h2>
+      <p>Your main jingle in a punk-scrapbook style, built from your real inventory photos. It's made for Facebook, Reels and TikTok, and it works all year.</p>
+      <p style="margin-top:18px"><button class="btn" type="button" data-open="executive-ride-scrapbook" data-t="Get Your Executive Ride"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>Watch it</button></p>
+    </div>
+  </div>
+
+  <section id="videos">
+    <div class="sh"><div><h2>Jingle <span>Videos</span></h2><p>Your songs on screen, cut to the beat over your own cars. All vertical, ready for Facebook, Reels and TikTok. Tap one to watch with sound.</p></div><div class="speed"><i></i><i></i><i></i></div></div>
+    <div class="grid" id="g1"></div>
+  </section>
+
+  <section id="stingers">
+    <div class="sh"><div><h2>Hook <span>Stingers</span></h2><p>Short, punchy cuts of the hook. Drop them at the end of any post or video.</p></div><div class="speed"><i></i><i></i><i></i></div></div>
+    <div class="grid stingers" id="g2"></div>
+  </section>
+
+  <section id="jingles">
+    <div class="sh"><div><h2>Your <span>Jingles</span></h2><p>Three original songs written just for Executive Motors: one for all year, one for Christmas, and one for New Year's.</p></div><div class="speed"><i></i><i></i><i></i></div></div>
+    <div class="jgrid" id="tracks"></div>
+  </section>
+
+  <section id="qr">
+    <div class="sh"><div><h2>Scan &amp; <span>Go</span></h2><p>Six QR cards in your colors with your crest in the middle. Put them on windows, the office door, flyers or the end of a video. Tap one to download it.</p></div><div class="speed"><i></i><i></i><i></i></div></div>
+    <div class="qgroup"><h3>Scan to see inventory</h3><div class="qrs">
+      <a class="qrc" href="../assets/executive-motors/qr-inventory-1.jpg" download><img src="../assets/executive-motors/qr-inventory-1.jpg" alt="Inventory QR card, horizontal crest"><span>Download</span></a>
+      <a class="qrc" href="../assets/executive-motors/qr-inventory-2.jpg" download><img src="../assets/executive-motors/qr-inventory-2.jpg" alt="Inventory QR card, circle seal"><span>Download</span></a>
+      <a class="qrc" href="../assets/executive-motors/qr-inventory-3.jpg" download><img src="../assets/executive-motors/qr-inventory-3.jpg" alt="Inventory QR card, stacked crest"><span>Download</span></a>
+    </div></div>
+    <div class="qgroup"><h3>Scan for directions</h3><div class="qrs">
+      <a class="qrc" href="../assets/executive-motors/qr-directions-1.jpg" download><img src="../assets/executive-motors/qr-directions-1.jpg" alt="Directions QR card, horizontal crest"><span>Download</span></a>
+      <a class="qrc" href="../assets/executive-motors/qr-directions-2.jpg" download><img src="../assets/executive-motors/qr-directions-2.jpg" alt="Directions QR card, circle seal"><span>Download</span></a>
+      <a class="qrc" href="../assets/executive-motors/qr-directions-3.jpg" download><img src="../assets/executive-motors/qr-directions-3.jpg" alt="Directions QR card, stacked crest"><span>Download</span></a>
+    </div></div>
+  </section>
+
+  <div class="cta" id="ask">
+    <h2>Let's put it to work</h2>
+    <p>Want all of this running for Executive Motors? Talk to Moose. You can find him as MooseTraxx on every platform.</p>
+    <div class="ct">
+      <a class="btn" href="tel:+16062718247">Call or text (606) 271-8247</a>
+      <a class="btn ghost" href="mailto:MooseTraxxOfficial@gmail.com">MooseTraxxOfficial@gmail.com</a>
+    </div>
+  </div>
+  <footer>Made for Executive Motors · 1364 S Columbia Ave, Campbellsville, KY 42718</footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video player"><div class="box"><video id="mv" playsinline controls></video></div><button class="x" id="mx" type="button" aria-label="Close">×</button><div class="nm" id="mn"></div></div>
+<script>
+const V='../videos/executive-motors/',P='../posters/executive-motors/',A='../assets/executive-motors/';
+const ADS=[
+ ['executive-decisions-harley','Executive Decisions','Jingle','Sick of settling for average? Your lifted trucks in a scrapbook cut.',32],
+ ['flagship-rock','Flagship Rock','Jingle','A rock jingle with speakers pumping and your cars on screen.',33],
+ ['christmas-luxury','Winter Luxury Edition','Christmas','Your Christmas song with string lights and your best rides.',37],
+ ['new-years-midnight','Midnight Black-Tie','New Year\'s','Out with the old and in with the new, with a countdown clock.',33]];
+const VIZ=[
+ ['stinger-1','Executive Ride Stinger','Stinger','Get your executive ride, with the crest front and center.',7],
+ ['stinger-2','Executive Ride Stinger 2','Stinger','The hook again, with a bolder wordmark cut.',6]];
+const TR=[['jingle','The Executive Motors Jingle','For all year'],['christmas-jingle','Christmas Jingle','For the holidays'],['new-years-jingle',"New Year's Jingle",'Ring in the new year']];
+const fmt=s=>s>=60?Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'):'0:'+String(Math.round(s)).padStart(2,'0');
+const card=([id,t,k,d,s])=>`<button class="card" type="button" data-v="${id}" data-t="${t}" aria-label="Play ${t}"><div class="ph"><img src="${P+id}.jpg" alt="" loading="eager"><video muted playsinline loop preload="none" data-src="${V+id}.mp4"></video><span class="kind${k==='Stinger'?' s':''}">${k}</span><span class="dur">${fmt(s)}</span><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><div class="meta"><h3>${t}</h3><p>${d}</p></div></div></button>`;
+document.getElementById('g1').innerHTML=ADS.map(card).join('');
+document.getElementById('g2').innerHTML=VIZ.map(card).join('');
+/* hover/scroll preview (muted) */
+const canHover=matchMedia('(hover:hover)').matches;
+document.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video');
+  const on=()=>{if(!v.src)v.src=v.dataset.src;v.play().then(()=>c.classList.add('peek')).catch(()=>{})},off=()=>{v.pause();c.classList.remove('peek')};
+  if(canHover){c.addEventListener('mouseenter',on);c.addEventListener('mouseleave',off)}});
+/* modal */
+const modal=document.getElementById('modal'),mv=document.getElementById('mv'),mn=document.getElementById('mn');
+let bgWas=false;
+function openV(id,t){document.querySelectorAll('.card video').forEach(v=>{v.pause();if(v.src){v.removeAttribute('src');v.load()}v.closest('.card').classList.remove('peek')});stopAll();bgWas=!bg.paused;bg.pause();mv.src=V+id+'.mp4';mv.poster=P+id+'.jpg';mn.textContent=t;modal.classList.add('open');document.body.style.overflow='hidden';mv.play().catch(()=>{})}
+function closeV(){mv.pause();modal.classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-v],[data-open]');if(c&&!e.target.closest('.modal')){openV(c.dataset.v||c.dataset.open,c.dataset.t)}});
+document.getElementById('mx').onclick=closeV;modal.addEventListener('click',e=>{if(e.target===modal)closeV()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
+/* jingle players */
+const tracks=document.getElementById('tracks');
+tracks.innerHTML=TR.map(([id,t,s])=>`<div class="trk" data-a="${id}"><button type="button" aria-label="Play ${t}"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12.5-7.5z"/></svg></button><div class="tx"><h4>${t}</h4><small>${s} · <span class="tm">0:00</span></small><div class="bars">${Array.from({length:44},(_,i)=>`<i style="height:${18+Math.round(78*Math.abs(Math.sin(i*1.7+id.length)*Math.cos(i*.45)))}%"></i>`).join('')}</div></div></div>`).join('');
+const PLAY='<svg viewBox="0 0 24 24" fill="#0b0b0c"><path d="M7 4.5v15l12.5-7.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="#0b0b0c"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const audios={};
+function stopAll(except){Object.entries(audios).forEach(([k,a])=>{if(k!==except){a.pause()}})}
+tracks.querySelectorAll('.trk').forEach(el=>{const id=el.dataset.a,a=new Audio(A+id+'.mp3');a.preload='none';audios[id]=a;const b=el.querySelector('button'),bars=[...el.querySelectorAll('.bars i')],tm=el.querySelector('.tm');
+  b.onclick=()=>{if(a.paused){stopAll(id);bg.pause();a.play()}else a.pause()};
+  a.onplay=()=>{b.innerHTML=PAUSE;el.classList.add('on')};a.onpause=()=>{b.innerHTML=PLAY;el.classList.remove('on')};
+  a.ontimeupdate=()=>{const p=a.duration?a.currentTime/a.duration:0;bars.forEach((x,i)=>x.classList.toggle('p',i/bars.length<p));tm.textContent=fmt(a.currentTime)};
+  el.querySelector('.bars').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();const go=()=>{a.currentTime=(e.clientX-r.left)/r.width*a.duration};if(a.duration)go();else{a.addEventListener('loadedmetadata',go,{once:true});stopAll(id);bg.pause();a.play()}}});
+/* soft background jingle: starts on first tap/scroll, low volume, fades in, mute button */
+const bg=new Audio(A+'jingle.mp3');bg.loop=true;bg.volume=0;let muted=false,started=false;
+const snd=document.getElementById('snd'),ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',ICON_OFF=snd.innerHTML;
+function fadeIn(){let v=0;const t=setInterval(()=>{v=Math.min(.18,v+.01);bg.volume=v;if(v>=.18)clearInterval(t)},120)}
+function startBg(){if(started||muted)return;started=true;bg.play().then(()=>{snd.innerHTML=ICON_ON;fadeIn()}).catch(()=>{started=false})}
+['pointerdown','scroll','keydown'].forEach(ev=>addEventListener(ev,()=>{if(!modal.classList.contains('open')&&!Object.values(audios).some(a=>!a.paused))startBg()},{once:true,passive:true}));
+snd.onclick=e=>{e.stopPropagation();if(bg.paused){muted=false;started=true;stopAll();bg.play();fadeIn();snd.innerHTML=ICON_ON}else{muted=true;bg.pause();snd.innerHTML=ICON_OFF}};
+bg.onpause=()=>{snd.innerHTML=ICON_OFF};bg.onplay=()=>{snd.innerHTML=ICON_ON};
+</script>
+</body>
+</html>
