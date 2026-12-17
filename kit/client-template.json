@@ -1,0 +1,47 @@
+{
+  "name": "Business Name",
+  "kicker": "Made for you · Holiday 2026",
+  "title": "Your Holiday",
+  "title_accent": "Media Package",
+  "logo": "media/logo.png",
+  "logo_small": "media/logo.png",
+  "address": "123 Main St, Town, KY",
+  "phone": "270-555-0000",
+  "website": "",
+  "theme": { "accent": "#d4202c", "accent2": "#ff3b47", "deep": "#8e1119", "on": "#ffffff" },
+
+  "featured": {
+    "file": "media/featured.mp4",
+    "poster": "",
+    "title": "Video Title",
+    "kind": "New",
+    "headline": "Big Headline",
+    "headline_accent": "Colored Part",
+    "text": "One or two sentences about this video."
+  },
+
+  "commercials": [
+    { "file": "media/commercial-1.mp4", "title": "Commercial One", "kind": "Song", "poster": "" },
+    { "file": "media/commercial-2.mp4", "title": "Commercial Two", "kind": "Christmas", "poster": "" }
+  ],
+
+  "stingers": [
+    { "file": "media/stinger-1.mp4", "title": "Hook Stinger" }
+  ],
+
+  "songs": [
+    { "file": "media/christmas.mp3", "title": "Christmas Jingle", "note": "For the holidays" },
+    { "file": "media/commercial-1.mp4", "title": "Song From a Commercial", "note": "Straight from the commercial" }
+  ],
+
+  "qr_groups": [
+    { "title": "Scan to visit", "images": ["media/qr-1.jpg", "media/qr-2.jpg"] }
+  ],
+
+  "flyer": {
+    "file": "media/flyer.mp4",
+    "kicker": "Holiday package",
+    "title": "Everything on this page.",
+    "title_accent": "One price."
+  }
+}

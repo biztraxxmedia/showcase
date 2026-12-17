@@ -1,0 +1,47 @@
+{
+  "name": "Executive Motors",
+  "kicker": "Made for you · Holiday 2026",
+  "title": "Your Holiday",
+  "title_accent": "Media Package",
+  "logo": "../../assets/executive-motors/logo-stacked.png",
+  "logo_small": "../../assets/executive-motors/logo-wide.png",
+  "address": "1364 S Columbia Ave, Campbellsville, KY",
+  "phone": "847-778-5789",
+  "website": "../../executive-motors/site/",
+  "theme": { "accent": "#ffffff", "accent2": "#ffffff", "deep": "#2a2a2e", "on": "#0b0b0c" },
+
+  "featured": {
+    "file": "../../videos/executive-motors/santa-scrapbook.mp4",
+    "title": "Santa Scrapbook Commercial",
+    "kind": "New · Christmas",
+    "headline": "Santa Gets an",
+    "headline_accent": "Executive Ride",
+    "text": "A kid asks Santa for a ride from Executive Motors, and Santa isn't sure he can pull that one off."
+  },
+
+  "commercials": [
+    { "file": "../../videos/executive-motors/executive-ride-scrapbook.mp4", "title": "Get Your Executive Ride", "kind": "Song" },
+    { "file": "../../videos/executive-motors/flagship-rock.mp4", "title": "Flagship Rock", "kind": "Song" },
+    { "file": "../../videos/executive-motors/christmas-luxury.mp4", "title": "Winter Luxury Edition", "kind": "Christmas" }
+  ],
+
+  "stingers": [
+    { "file": "../../videos/executive-motors/stinger-1.mp4", "title": "Executive Ride" }
+  ],
+
+  "songs": [
+    { "file": "../../assets/executive-motors/christmas-jingle.mp3", "title": "Christmas Jingle", "note": "For the holidays" },
+    { "file": "../../videos/executive-motors/executive-decisions-harley.mp4", "title": "Executive Decisions", "note": "Straight from the commercial" }
+  ],
+
+  "qr_groups": [
+    { "title": "Scan to see inventory", "images": ["../../assets/executive-motors/qr-inventory-1.jpg", "../../assets/executive-motors/qr-inventory-2.jpg"] }
+  ],
+
+  "flyer": {
+    "file": "../../videos/executive-motors/holiday-package-flyer.mp4",
+    "kicker": "Holiday package",
+    "title": "Everything on this page.",
+    "title_accent": "One price."
+  }
+}
