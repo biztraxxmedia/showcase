@@ -6,7 +6,7 @@
 <title>Taylor County Auto Sales · Your Holiday Media Package</title>
 <meta name="description" content="Commercials, jingles and a new website made for Taylor County Auto Sales in Campbellsville, KY.">
 <meta property="og:title" content="Taylor County Auto Sales · Your Holiday Media Package">
-<meta property="og:image" content="../assets/taylor-county-auto-sales/logo-claymation.png">
+<meta property="og:image" content="../assets/taylor-county-auto-sales/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -38,6 +38,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:
 .hero{padding:56px 0 30px;text-align:center;position:relative}
 .hero .kick{display:inline-flex;align-items:center;gap:10px;font:800 15px "Barlow Condensed";letter-spacing:.28em;text-transform:uppercase;color:var(--silver);padding:8px 16px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.04)}
 .hero .kick b{width:8px;height:8px;border-radius:50%;background:var(--red2);box-shadow:0 0 12px var(--red2)}
+.hero .logo.rect{width:min(560px,88%);border-radius:22px;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 30px 60px rgba(0,0,0,.6);filter:none}
 .hero .logo{width:min(640px,92%);margin:26px auto 6px;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6));animation:pop .9s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes pop{from{transform:scale(.86) translateY(14px);opacity:0}to{transform:none;opacity:1}}
 .hero h1{font:400 clamp(44px,8vw,96px)/.92 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;margin-top:18px;text-shadow:4px 4px 0 #000}
@@ -108,6 +109,12 @@ section{padding:56px 0 8px}
 .site li:before{content:"";flex:none;width:18px;height:6px;border-radius:4px;background:var(--red2);margin-top:10px}
 .btn{display:inline-flex;align-items:center;gap:10px;font:800 18px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#fff;background:var(--red);padding:14px 22px;border-radius:999px;box-shadow:0 12px 30px rgba(212,32,44,.4);border:0;cursor:pointer}
 .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.3);box-shadow:none}
+/* qr */
+.qrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,360px));gap:26px;justify-content:center}
+.qrc{display:block;text-decoration:none;color:#fff;text-align:center;transition:transform .25s}
+.qrc:hover{transform:translateY(-6px) rotate(-1deg)}
+.qrc img{width:100%;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+.qrc span{display:inline-block;margin-top:12px;font:800 16px "Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;color:var(--silver)}
 /* cta */
 .cta{margin:70px 0 40px;text-align:center;padding:46px 24px;border-radius:32px;background:linear-gradient(180deg,#d4202c,#8e1119);box-shadow:0 30px 80px rgba(212,32,44,.35);position:relative;overflow:hidden}
 .cta:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-12deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px)}
@@ -132,17 +139,16 @@ footer{padding:10px 0 50px;text-align:center;color:#77777f;font-size:14px}
 <body>
 <header class="top"><div class="wrap">
   <img src="../assets/taylor-county-auto-sales/logo.png" alt="Taylor County Auto Sales">
-  <nav><a href="#commercials">Commercials</a><a href="#jingles">Jingles</a><a href="#website">Website</a><a href="#ask">Get It</a></nav>
+  <nav><a href="#commercials">Commercials</a><a href="#jingles">Jingles</a><a href="#website">Website</a><a href="#qr">QR Codes</a><a href="#ask">Get It</a></nav>
   <button class="snd" id="snd" type="button" aria-label="Play the Taylor County jingle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M23 9l-6 6M17 9l6 6"/></svg></button>
 </div></header>
 
 <main class="wrap">
   <div class="hero">
     <div class="kick"><b></b>Made for you · Holiday 2026</div>
-    <img class="logo" src="../assets/taylor-county-auto-sales/logo-claymation.png" alt="Taylor County Auto Sales">
+    <img class="logo rect" src="../assets/taylor-county-auto-sales/logo.png" alt="Taylor County Auto Sales">
     <h1>Your Holiday <span>Media Package</span></h1>
     <p class="lede">Commercials, custom jingles and a brand-new website, all built around Taylor County Auto Sales and ready to post the day you say go.</p>
-    <p class="addr">1640 E. Broadway St. · Campbellsville, KY · (270) 789-9606</p>
     <div class="speed"><i></i><i></i><i></i></div>
     <div class="stats">
       <div class="stat"><b>8</b><span>Commercials</span></div>
@@ -190,6 +196,14 @@ footer{padding:10px 0 50px;text-align:center;color:#77777f;font-size:14px}
         </ul>
         <a class="btn" href="site/" target="_blank" rel="noopener">Open the full site<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </div>
+    </div>
+  </section>
+
+  <section id="qr">
+    <div class="sh"><div><h2>Scan &amp; <span>Share</span></h2><p>Two custom QR codes in your colors. Put them on the windshield stickers, the office door, flyers, or the counter. Tap one to download it.</p></div><div class="speed"><i></i><i></i><i></i></div></div>
+    <div class="qrs">
+      <a class="qrc" href="../assets/taylor-county-auto-sales/taylor-county-qr-facebook.png" download><img src="../assets/taylor-county-auto-sales/taylor-county-qr-facebook.png" alt="QR code to the Taylor County Auto Sales Facebook page"><span>Facebook page · Download</span></a>
+      <a class="qrc" href="../assets/taylor-county-auto-sales/taylor-county-qr-website.png" download><img src="../assets/taylor-county-auto-sales/taylor-county-qr-website.png" alt="QR code to taylorcountyauto.com"><span>Website · Download</span></a>
     </div>
   </section>
 
