@@ -381,7 +381,7 @@ footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin:16
 
 <script>
 const V='../../videos/executive-motors/',P='../../posters/executive-motors/',A='../../assets/executive-motors/';
-const ADS=[['executive-ride-scrapbook','Get Your Executive Ride','From lifted 4x4s to luxury'],['flagship-rock','Flagship Rock','Executive Motors got the cleanest rides'],['executive-decisions-harley','Executive Decisions','Sick of settling for average?'],['christmas-luxury','Winter Luxury Edition','A Christmas ride for you'],['new-years-midnight','Midnight Black-Tie','Start the year right'],['stinger-1','Executive Ride','Quick hit'],['stinger-2','Executive Ride II','Quick hit']];
+const ADS=[['santa-scrapbook','Santa Gets an Executive Ride','A Christmas ride for you'],['executive-ride-scrapbook','Get Your Executive Ride','From lifted 4x4s to luxury'],['flagship-rock','Flagship Rock','Executive Motors got the cleanest rides'],['executive-decisions-harley','Executive Decisions','Sick of settling for average?'],['christmas-luxury','Winter Luxury Edition','A Christmas ride for you'],['new-years-midnight','Midnight Black-Tie','Start the year right'],['stinger-1','Executive Ride','Quick hit'],['stinger-2','Executive Ride II','Quick hit']];
 const reel=document.getElementById('reel');
 reel.innerHTML=ADS.map(([id,t,s])=>`<button class="vc" type="button" data-v="${id}" data-t="${t}"><div class="f"><img src="${P+id}.jpg" alt="" loading="lazy"><span class="pl"><i><svg viewBox="0 0 24 24" fill="#000"><path d="M7 4.5v15l12.5-7.5z"/></svg></i></span></div><h4>${t}</h4><small>${s}</small></button>`).join('');
 const step=()=>reel.querySelector('.vc').getBoundingClientRect().width+18;
