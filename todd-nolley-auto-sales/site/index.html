@@ -11,11 +11,11 @@
 <style>
 :root{--red:#e3000f;--deep:#9c0008;--ink:#111113;--navy:#13204a;--paper:#f6f3ee;--line:rgba(17,17,19,.12)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{margin:0;background:var(--paper);color:var(--ink);font:500 19px/1.5 "Barlow Condensed",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 img{max-width:100%;display:block}
-.wrap{width:min(1180px,92vw);margin:0 auto}
+.wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}
 .it{font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.01em}
 
 /* ---------- top bar ---------- */
@@ -346,6 +346,34 @@ h2 em{font-style:inherit;color:var(--red)}
   ev.forEach(n=>addEventListener(n,kick,{capture:true,passive:true}));
   snd.addEventListener('click',()=>{if(a.paused){started=true;rm();if(!a.src)play(idx);else{a.play();fadeTo(TARGET,800);}muted=false;}else{muted=true;fadeTo(0,350);setTimeout(()=>a.pause(),380);}});
   btns.forEach(b=>b.addEventListener('click',()=>{started=true;rm();const i=+b.dataset.i;if(i===idx&&!a.paused){muted=true;a.pause();return;}a.volume=0;play(i,false);a.volume=0.3;fadeTo(0.3,300);}));
+})();
+</script>
+<style>
+.lights{position:fixed;top:0;bottom:0;width:44px;z-index:55;pointer-events:none}
+.lights.l{left:0}.lights.r{right:0;transform:scaleX(-1)}
+.lights svg{display:block;width:100%;height:100%;overflow:visible}
+.lights .bb{animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.5}}
+html.has-lights body{padding-left:40px;padding-right:40px}
+@media (max-width:700px){.lights{width:22px}html.has-lights body{padding-left:20px;padding-right:20px}}
+@media (prefers-reduced-motion:reduce){.lights .bb{animation:none}}
+html.has-lights #snd{right:58px}html.has-lights .bar{padding-left:56px;padding-right:56px}
+@media (max-width:700px){html.has-lights #snd{right:30px}html.has-lights .bar{padding-left:28px;padding-right:28px}}
+</style>
+<script>
+(function(){
+let now;try{now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}))}catch(e){now=new Date()}
+/* holiday lights down both sides (shows Nov 20 to Jan 10) */
+(function(){const mo=now.getMonth(),dd=now.getDate();if(!((mo===10&&dd>=20)||mo===11||(mo===0&&dd<=10)))return;
+const C=['#0f9d4f','#3ba3d0','#d7262e','#f5e12f','#e2552f'],NS='http://www.w3.org/2000/svg';
+document.documentElement.classList.add('has-lights');const L=document.createElement('div');L.className='lights l';const Rt=document.createElement('div');Rt.className='lights r';document.body.append(L,Rt);
+function draw(){const H=innerHeight+40,sm=innerWidth<=700,sc=sm?.5:.82,x0=sm?6:13,amp=sm?3:5,gap=sm?46:62;
+ let d='M'+x0+' -20';for(let y=-20;y<=H;y+=8)d+=' L'+(x0+amp*Math.sin(y/34)).toFixed(1)+' '+y;
+ let g='';let i=0;for(let y=20;y<H;y+=gap,i++){const x=x0+amp*Math.sin(y/34),c=C[i%5],a=-90+(i%2?22:-18);
+  g+=`<g transform="translate(${x.toFixed(1)} ${y}) rotate(${a}) scale(${sc})"><g class="bb" style="animation-delay:${(i*0.37%2.6).toFixed(2)}s"><path d="M0 7C8 7 10 15 9 22C8 29 3 33 0 37C-3 33-8 29-9 22C-10 15-8 7 0 7Z" fill="${c}" style="filter:drop-shadow(0 0 ${sm?3:6}px ${c})"/><path d="M-2.5 12C-5 15-5.5 20-4.5 24" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/></g><rect x="-4.5" y="-1" width="9" height="9" rx="2" fill="#111" stroke="#2c2c2c"/></g>`}
+ const svg=`<svg xmlns="${NS}" viewBox="0 0 ${sm?22:44} ${H}" preserveAspectRatio="xMinYMin slice"><path d="${d}" fill="none" stroke="#1a1a1a" stroke-width="${sm?1.6:2.4}"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".8"/>${g}</svg>`;
+ L.innerHTML=svg;Rt.innerHTML=svg}
+draw();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,150)})})();
 })();
 </script>
 </body>
