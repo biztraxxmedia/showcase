@@ -1,0 +1,84 @@
+{
+  "name": "Todd Nolley Auto Sales",
+  "kicker": "Made for you \u00b7 Holiday 2026",
+  "title": "Your Holiday",
+  "title_accent": "Media Package",
+  "logo": "../assets/todd-nolley-auto-sales/site/logo.png",
+  "logo_small": "../assets/todd-nolley-auto-sales/site/logo.png",
+  "address": "1932 Greensburg Rd, Campbellsville, KY",
+  "phone": "270-743-1455",
+  "website": "site/",
+  "theme": {
+    "accent": "#e3000f",
+    "accent2": "#ff3b47",
+    "deep": "#9c0008",
+    "on": "#ffffff"
+  },
+  "featured": {
+    "file": "../videos/todd-nolley-auto-sales/workshop-claymation.mp4",
+    "poster": "../posters/todd-nolley-auto-sales/workshop-claymation.jpg",
+    "title": "Workshop Claymation Commercial",
+    "kind": "New \u00b7 Christmas",
+    "headline": "Some things you can't",
+    "headline_accent": "build in a workshop",
+    "text": "A claymation Christmas spot made just for Todd Nolley Auto Sales."
+  },
+  "commercials": [
+    {
+      "file": "../videos/todd-nolley-auto-sales/new-years-claymation.mp4",
+      "title": "New Year's Claymation",
+      "kind": "New Year's",
+      "poster": "../posters/todd-nolley-auto-sales/new-years-claymation.jpg"
+    },
+    {
+      "file": "../videos/todd-nolley-auto-sales/greensburg-road-visualizer.mp4",
+      "title": "Greensburg Road",
+      "kind": "Song",
+      "poster": "../posters/todd-nolley-auto-sales/greensburg-road-visualizer.jpg"
+    },
+    {
+      "file": "../videos/todd-nolley-auto-sales/greensburg-road-short-visualizer.mp4",
+      "title": "Greensburg Road (Short Cut)",
+      "kind": "Song",
+      "poster": "../posters/todd-nolley-auto-sales/greensburg-road-short-visualizer.jpg"
+    },
+    {
+      "file": "../videos/todd-nolley-auto-sales/your-adventure-starts-visualizer.mp4",
+      "title": "Your Adventure Starts",
+      "kind": "Song",
+      "poster": "../posters/todd-nolley-auto-sales/your-adventure-starts-visualizer.jpg"
+    }
+  ],
+  "songs": [
+    {
+      "file": "../assets/todd-nolley-auto-sales/christmas-ride.mp3",
+      "title": "Christmas Ride",
+      "note": "For the holidays"
+    },
+    {
+      "file": "../assets/todd-nolley-auto-sales/your-adventure-starts-v1.mp3",
+      "title": "Your Adventure Starts",
+      "note": "Year-round"
+    },
+    {
+      "file": "../assets/todd-nolley-auto-sales/new-year-new-ride.mp3",
+      "title": "New Year, New Ride",
+      "note": "For New Year's"
+    },
+    {
+      "file": "../assets/todd-nolley-auto-sales/greensburg-road.mp3",
+      "title": "Greensburg Road",
+      "note": "Address & phone song"
+    }
+  ],
+  "qr_groups": [
+    {
+      "title": "Scan to call, get directions, or see the website",
+      "images": [
+        "../assets/todd-nolley-auto-sales/site/qr-call.png",
+        "../assets/todd-nolley-auto-sales/site/qr-directions.png",
+        "../assets/todd-nolley-auto-sales/site/qr-website.png"
+      ]
+    }
+  ]
+}
