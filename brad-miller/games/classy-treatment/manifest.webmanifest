@@ -1,0 +1,15 @@
+{
+  "name": "The Classy Treatment · Dog Gone Classy",
+  "short_name": "Classy Treatment",
+  "description": "Groom muddy pups before they lose patience. A game from Dog Gone Classy in Columbia, KY.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a0d26",
+  "theme_color": "#1a0d26",
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
