@@ -44,9 +44,9 @@ section{padding:clamp(58px,8vw,96px) 0}
 .tv span{width:clamp(80px,12vw,122px);aspect-ratio:1;border-radius:50%;background:var(--b);border:6px solid #fff;display:grid;place-items:center;animation:beat 1.02s ease-in-out infinite}
 .tv svg{width:46%;margin-left:9%}.tv.on button{display:none}
 .kinds{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 34px}
-.kinds span{font:400 clamp(24px,3.4vw,36px)/1 Anton,sans-serif;padding:14px 20px;border:3px solid var(--b);border-radius:12px;color:var(--b)}
-.kinds span:nth-child(even){background:var(--b);color:#fff}
-.tint{background:var(--l)}
+.kinds span,.kinds a{text-decoration:none;font:400 clamp(24px,3.4vw,36px)/1 Anton,sans-serif;padding:14px 20px;border:3px solid var(--b);border-radius:12px;color:var(--b)}
+.kinds :nth-child(even){background:var(--b);color:#fff}
+.tint{background:var(--l)}.bot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}.bot img{display:block;width:100%;max-width:480px;margin:auto}.bot p{font-size:22px;margin:14px 0 26px;max-width:26em}.deal a{color:var(--b);font-weight:700}@media(max-width:760px){.bot{grid-template-columns:minmax(0,1fr)}}
 .go{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center}
 .go dl{margin:24px 0 28px}.go dt{font-weight:800;color:var(--b)}.go dd{font-size:21px;font-weight:600;margin-bottom:16px}
 .go dd a{color:inherit;text-decoration:none}
@@ -63,34 +63,37 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--k);outline-offset:3
 </style>
 </head>
 <body>
-<div class="bar"><div class="w"><a href="#top"><img src="../media/logo.png" alt="Hatcher's Auto Sales"></a><nav><a href="#deal">Why Hatcher's</a><a href="#lot">On the lot</a><a href="#go">Find us</a></nav><a class="bt" href="tel:+12704696357">(270) 469-6357</a></div></div>
-<div class="hero" id="top"><div class="ph"></div><div class="w"><h1>Drive yours home tonight.</h1><p>Cars, trucks and SUVs, out on New Lebanon Road in Campbellsville.</p><div class="rw"><a class="bt o" href="https://hatchersautosales.net/" target="_blank" rel="noopener">See what's on the lot</a><a class="bt k" href="https://maps.google.com/?q=5911+New+Lebanon+Rd+Campbellsville+KY" target="_blank" rel="noopener">Get directions</a></div></div></div>
+<div class="bar"><div class="w"><a href="#top"><img src="../media/logo.png" alt="Hatcher's Auto Sales"></a><nav><a href="#deal">Why Hatcher's</a><a href="#lot">On the lot</a><a href="https://www.facebook.com/Hatcherautosales/" target="_blank" rel="noopener">Facebook</a><a href="#go">Find us</a></nav><a class="bt" href="tel:+12704696357">(270) 469-6357</a></div></div>
+<div class="hero" id="top"><div class="ph"></div><div class="w"><h1>Drive yours home tonight.</h1><p>Cars, trucks and SUVs, out on New Lebanon Road in Campbellsville.</p><div class="rw"><a class="bt o" href="https://www.hatchersautosales.net/cars-for-sale" target="_blank" rel="noopener">See what's on the lot</a><a class="bt k" href="https://maps.google.com/?q=5911+New+Lebanon+Rd+Campbellsville+KY" target="_blank" rel="noopener">Get directions</a></div></div></div>
 <div class="chk"></div>
 <section id="deal"><div class="w"><h2 class="rv">Good rides. Easy yes.</h2><ul class="deal">
-<li class="rv"><b>In-house financing</b><span>Work it out right here at the lot, with the people selling you the vehicle.</span></li>
+<li class="rv"><b>In-house financing</b><span>Work it out right here at the lot. <a href="https://www.hatchersautosales.net/cars-for-sale?Location=747215" target="_blank" rel="noopener">See buy here, pay here</a></span></li>
 <li class="rv"><b>No credit check needed</b><span>Rough credit or no credit, come talk to us.</span></li>
 <li class="rv"><b>Warranties available</b><span>Ask about the options on the one you pick.</span></li>
-<li class="rv"><b>Finished before it's sold</b><span>We check that everything works, from the wiring to the ignition.</span></li></ul></div></section>
-<section class="blue"><div class="w"><h2 class="rv">Turn it up.</h2><p class="ld rv">We've got our own song. Tap play and see if it gets stuck in your head.</p><div class="tv rv" id="tv"><video id="v" src="../media/drive-yours-home-tonight.mp4" poster="../media/poster.jpg" playsinline preload="metadata"></video><button id="p" aria-label="Play our commercial"><span><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 3.5v17l14.5-8.5z"/></svg></span></button></div><div class="rw" style="margin-top:24px"><a class="bt o" href="../media/drive-yours-home-tonight.mp4" target="_blank" rel="noopener">Tap to play full screen</a></div></div></section>
+<li class="rv"><b>Finished before it's sold</b><span>We check that everything works, from wiring to firing.</span></li></ul></div></section>
+<section class="blue"><div class="w"><h2 class="rv">Turn it up.</h2><p class="ld rv">We've got our own songs. Tap play and see which one gets stuck in your head.</p><div class="tv rv"><video src="../media/drive-yours-home-tonight.mp4" poster="../media/poster.jpg" playsinline preload="metadata"></video><button class="p" aria-label="Play Drive Yours Home Tonight"><span><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 3.5v17l14.5-8.5z"/></svg></span></button></div><div class="rw" style="margin-top:24px"><a class="bt o" href="../media/drive-yours-home-tonight.mp4" target="_blank" rel="noopener">Tap to play full screen</a></div><div style="height:44px"></div><div class="tv rv"><video src="../media/hatch-a-plan.mp4" poster="../media/poster2.jpg" playsinline preload="metadata"></video><button class="p" aria-label="Play Hatch a Plan"><span><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 3.5v17l14.5-8.5z"/></svg></span></button></div><div class="rw" style="margin-top:24px"><a class="bt o" href="../media/hatch-a-plan.mp4" target="_blank" rel="noopener">Tap to play full screen</a></div></div></section>
 <div class="chk"></div>
-<section id="lot"><div class="w"><h2 class="rv">On the lot</h2><div class="kinds rv"><span>Pickup trucks</span><span>SUVs</span><span>Sedans</span><span>Wagons</span><span>Convertibles</span><span>RVs and campers</span></div><p class="rv" style="max-width:34em;margin-bottom:26px;font-size:21px">Got one to trade? Bring it with you. We want your vehicle.</p><a class="bt rv" href="https://hatchersautosales.net/" target="_blank" rel="noopener">See what's on the lot</a></div></section>
-<section class="tint" id="go"><div class="w go"><div><h2 class="rv">Come see us.</h2><dl class="rv"><dt>Address</dt><dd>5911 New Lebanon Rd<br>Campbellsville, KY 42718</dd><dt>Call</dt><dd><a href="tel:+12704696357">(270) 469-6357</a></dd><dt>Hours</dt><dd>Monday to Friday, 8 to 5<br>Saturday, 9 to 1</dd></dl><div class="rw"><a class="bt" href="tel:+12704696357">Call the lot</a><a class="bt o" href="https://maps.google.com/?q=5911+New+Lebanon+Rd+Campbellsville+KY" target="_blank" rel="noopener">Get directions</a></div></div><div class="map"><iframe title="Map to Hatcher's Auto Sales" loading="lazy" src="https://maps.google.com/maps?q=5911%20New%20Lebanon%20Rd%2C%20Campbellsville%2C%20KY%2042718&z=13&output=embed"></iframe></div></div></section>
-<footer><img src="../media/logo.png" alt="Hatcher's Auto Sales"><p>5911 New Lebanon Rd, Campbellsville, KY 42718</p></footer>
+<section id="lot"><div class="w"><h2 class="rv">On the lot</h2><div class="kinds rv"><span>Pickup trucks</span><span>SUVs</span><span>Sedans</span><span>Wagons</span><span>Convertibles</span><a href="https://www.hatchersautosales.net/cars-for-sale?Location=750352" target="_blank" rel="noopener">RVs and campers</a></div><p class="rv" style="max-width:34em;margin-bottom:26px;font-size:21px">Got one to trade? Bring it with you. We want your vehicle.</p><a class="bt rv" href="https://www.hatchersautosales.net/cars-for-sale" target="_blank" rel="noopener">See what's on the lot</a></div></section>
+<div class="chk"></div><section class="hx"><div class="w bot"><a class="rv" href="../bot/"><img src="../media/hatch.jpg" alt="Hatch, the blue Hatcher's BizBot" loading="lazy"></a><div><h2 class="rv">Meet Hatch.</h2><p class="rv">Ask him about financing, trades, hours or how to get here. He's up all night.</p><a class="bt rv" href="../bot/">Talk to Hatch</a></div></div></section>
+<section class="tint" id="go"><div class="w go"><div><h2 class="rv">Come see us.</h2><dl class="rv"><dt>Address</dt><dd>5911 New Lebanon Rd<br>Campbellsville, KY 42718</dd><dt>Call</dt><dd><a href="tel:+12704696357">(270) 469-6357</a></dd><dt>Hours</dt><dd>Monday to Friday, 8 to 5<br>Saturday, 9 to 1<br>Closed Sunday</dd></dl><div class="rw"><a class="bt" href="tel:+12704696357">Call the lot</a><a class="bt o" href="https://maps.google.com/?q=5911+New+Lebanon+Rd+Campbellsville+KY" target="_blank" rel="noopener">Get directions</a><a class="bt o" href="https://www.facebook.com/Hatcherautosales/" target="_blank" rel="noopener">Facebook</a></div></div><div class="map"><iframe title="Map to Hatcher's Auto Sales" loading="lazy" src="https://maps.google.com/maps?q=5911%20New%20Lebanon%20Rd%2C%20Campbellsville%2C%20KY%2042718&z=13&output=embed"></iframe></div></div></section>
+<footer><img src="../media/logo.png" alt="Hatcher's Auto Sales"><p>5911 New Lebanon Rd, Campbellsville, KY 42718</p><p style="margin-top:12px"><a style="color:#fff;font-weight:700" href="https://www.hatchersautosales.net/" target="_blank" rel="noopener">hatchersautosales.net</a> &nbsp;&nbsp; <a style="color:#fff;font-weight:700" href="https://www.facebook.com/Hatcherautosales/" target="_blank" rel="noopener">Facebook</a></p></footer>
 <button id="s" class="off" aria-label="Turn the music on or off"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="#fff"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="of" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 <script>
 (function(){
 var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
-var a=new Audio('../media/song.mp3'),s=document.getElementById('s'),v=document.getElementById('v'),t=document.getElementById('tv'),f,st=false,user=false;a.preload='none';a.loop=true;a.volume=0;
+var S=['../media/song.mp3','../media/hatch-a-plan.mp3'],si=0,a=new Audio(S[0]),s=document.getElementById('s'),T=[].slice.call(document.querySelectorAll('.tv')),f,st=false,user=false;a.preload='none';a.volume=0;
+a.addEventListener('ended',function(){si=(si+1)%S.length;a.src=S[si];a.play()});
+function busy(){return T.some(function(t){return !t.querySelector('video').paused})}
 function mark(){s.classList.toggle('off',a.paused)}
 function fade(to,ms,cb){clearInterval(f);var b=a.volume,n=0,k=ms/40;f=setInterval(function(){n++;a.volume=Math.max(0,Math.min(1,b+(to-b)*n/k));if(n>=k){clearInterval(f);cb&&cb()}},40)}
-function play(){if(!v.paused)return;var p=a.play();p&&p.then(function(){st=true;off();fade(.18,1800);mark()}).catch(mark)}
+function play(){if(busy())return;var p=a.play();p&&p.then(function(){st=true;off();fade(.18,1800);mark()}).catch(mark)}
 function stop(){fade(0,300,function(){a.pause();mark()})}
-function kick(e){if(st||user||(e.target.closest&&e.target.closest('#s,#p')))return;play()}
+function kick(e){if(st||user||(e.target.closest&&e.target.closest('#s,.p,a')))return;play()}
 var ev=['pointerup','touchend','click','keydown','scroll'];function off(){ev.forEach(function(n){removeEventListener(n,kick,true)})}ev.forEach(function(n){addEventListener(n,kick,{capture:true,passive:true})});
 a.addEventListener('play',mark);a.addEventListener('pause',mark);
 s.onclick=function(){user=true;off();if(a.paused)play();else stop()};
-document.getElementById('p').onclick=function(){user=true;off();if(!a.paused)stop();t.classList.add('on');v.controls=true;v.play()};
-v.addEventListener('ended',function(){t.classList.remove('on');v.controls=false;v.load()});
+T.forEach(function(t){var v=t.querySelector('video');t.querySelector('.p').onclick=function(){user=true;off();if(!a.paused)stop();T.forEach(function(o){if(o!==t)o.querySelector('video').pause()});t.classList.add('on');v.controls=true;v.play()};
+v.addEventListener('ended',function(){t.classList.remove('on');v.controls=false;v.load()})});
 document.addEventListener('visibilitychange',function(){if(document.hidden&&!a.paused){a.pause();mark()}});
 })();
 </script>
