@@ -262,9 +262,9 @@ h2 em{font-style:inherit;color:var(--red)}
       <div class="map rv"><iframe title="Map to Todd Nolley Auto Sales" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=1932%20Greensburg%20Rd%2C%20Campbellsville%2C%20KY%2042718&z=14&output=embed"></iframe></div>
     </div>
     <div class="qrs">
-      <figure class="rv"><img src="../../assets/todd-nolley-auto-sales/site/qr-call.png" alt="QR code: call Todd Nolley Auto Sales"><figcaption>Scan to call</figcaption></figure>
-      <figure class="rv"><img src="../../assets/todd-nolley-auto-sales/site/qr-directions.png" alt="QR code: directions to the lot"><figcaption>Scan for directions</figcaption></figure>
-      <figure class="rv"><img src="../../assets/todd-nolley-auto-sales/site/qr-website.png" alt="QR code: this website"><figcaption>Share this site</figcaption></figure>
+      <figure class="rv"><img src="../../assets/todd-nolley-auto-sales/site/qr-call.png?v=2" alt="QR code: call Todd Nolley Auto Sales"><figcaption>Scan to call</figcaption></figure>
+      <figure class="rv"><img src="../../assets/todd-nolley-auto-sales/site/qr-directions.png?v=2" alt="QR code: directions to the lot"><figcaption>Scan for directions</figcaption></figure>
+      <figure class="rv"><img src="../../assets/todd-nolley-auto-sales/site/qr-website.png?v=2" alt="QR code: this website"><figcaption>Share this site</figcaption></figure>
     </div>
   </div>
 </section>
@@ -328,7 +328,7 @@ h2 em{font-style:inherit;color:var(--red)}
 /* ---------- music ---------- */
 (()=>{
   const base='../../assets/todd-nolley-auto-sales/';
-  const T=[['christmas-ride','Christmas Ride','Holiday jingle'],['greensburg-road-short','Greensburg Road','Short cut'],['your-adventure-starts-v1','Your Adventure Starts','Rock & rap anthem'],['new-year-new-ride','New Year, New Ride','New Year jingle'],['greensburg-road','Greensburg Road','Full song']];
+  const T=[['your-adventure-starts-v1','Your Adventure Starts','Rock & rap anthem'],['greensburg-road','Greensburg Road','Full song'],['new-year-new-ride','New Year, New Ride','New Year jingle'],['greensburg-road-short','Greensburg Road','Short cut'],['christmas-ride','Christmas Ride','Holiday jingle']];
   const box=document.getElementById('tracks');
   box.innerHTML=T.map((t,i)=>`<button class="trk" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span>${t[1]}<small>${t[2]}</small></span><span class="eq"><i></i><i></i><i></i></span></button>`).join('');
   const btns=[...box.children],snd=document.getElementById('snd');
