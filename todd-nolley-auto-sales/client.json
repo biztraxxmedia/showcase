@@ -15,50 +15,64 @@
     "on": "#ffffff"
   },
   "featured": {
-    "file": "../videos/todd-nolley-auto-sales/new-year-new-ride-visualizer.mp4",
-    "poster": "../posters/todd-nolley-auto-sales/new-year-new-ride-visualizer.jpg",
-    "title": "New Year, New Ride",
-    "kind": "New · New Year's",
-    "headline": "New Year,",
-    "headline_accent": "New Ride",
-    "text": "A New Year song made just for Todd Nolley Auto Sales."
+    "file": "../videos/todd-nolley-auto-sales/the-commercial.mp4",
+    "poster": "../posters/todd-nolley-auto-sales/the-commercial.jpg",
+    "title": "The Commercial",
+    "kind": "Commercial",
+    "headline": "Your",
+    "headline_accent": "Commercial",
+    "text": "The full TV-style commercial, with your lot right up front.",
+    "wide": true
   },
   "commercials": [
     {
-      "file": "../videos/todd-nolley-auto-sales/new-years-claymation.mp4",
-      "title": "New Year's Claymation",
+      "file": "../videos/todd-nolley-auto-sales/new-year-new-ride-visualizer.mp4",
+      "poster": "../posters/todd-nolley-auto-sales/new-year-new-ride-visualizer.jpg",
+      "title": "New Year, New Ride",
       "kind": "New Year's",
-      "poster": "../posters/todd-nolley-auto-sales/new-years-claymation.jpg"
+      "group": "Song Videos"
     },
     {
       "file": "../videos/todd-nolley-auto-sales/greensburg-road-visualizer.mp4",
       "title": "Greensburg Road",
       "kind": "Song",
-      "poster": "../posters/todd-nolley-auto-sales/greensburg-road-visualizer.jpg"
+      "poster": "../posters/todd-nolley-auto-sales/greensburg-road-visualizer.jpg",
+      "group": "Song Videos"
     },
     {
       "file": "../videos/todd-nolley-auto-sales/greensburg-road-short-visualizer.mp4",
       "title": "Greensburg Road (Short Cut)",
       "kind": "Song",
-      "poster": "../posters/todd-nolley-auto-sales/greensburg-road-short-visualizer.jpg"
+      "poster": "../posters/todd-nolley-auto-sales/greensburg-road-short-visualizer.jpg",
+      "group": "Song Videos"
     },
     {
       "file": "../videos/todd-nolley-auto-sales/your-adventure-starts-clean.mp4",
       "title": "Your Adventure Starts",
       "kind": "Song",
-      "poster": "../posters/todd-nolley-auto-sales/your-adventure-starts-clean.jpg"
+      "poster": "../posters/todd-nolley-auto-sales/your-adventure-starts-clean.jpg",
+      "group": "Song Videos"
+    },
+    {
+      "file": "../videos/todd-nolley-auto-sales/new-years-claymation.mp4",
+      "title": "New Year's Claymation",
+      "kind": "New Year's",
+      "poster": "../posters/todd-nolley-auto-sales/new-years-claymation.jpg",
+      "group": "Claymation"
     },
     {
       "file": "../videos/todd-nolley-auto-sales/workshop-claymation.mp4",
       "title": "Workshop Claymation Commercial",
       "kind": "Christmas",
-      "poster": "../posters/todd-nolley-auto-sales/workshop-claymation.jpg"
+      "poster": "../posters/todd-nolley-auto-sales/workshop-claymation.jpg",
+      "group": "Claymation"
     },
     {
       "file": "../videos/todd-nolley-auto-sales/meet-olley.mp4",
       "title": "Meet Olley",
       "kind": "Your BizBot",
-      "poster": "../posters/todd-nolley-auto-sales/meet-olley.jpg"
+      "poster": "../posters/todd-nolley-auto-sales/meet-olley.jpg",
+      "group": "Meet Olley"
     }
   ],
   "songs": [
