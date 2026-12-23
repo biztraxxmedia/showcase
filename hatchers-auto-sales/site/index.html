@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hatcher's Auto Sales | Campbellsville, KY</title>
+<meta name="description" content="Cars, trucks, SUVs and campers on New Lebanon Road in Campbellsville, KY. In-house financing, no credit check needed, warranties available.">
+<meta property="og:image" content="https://biztraxxmedia.github.io/showcase/hatchers-auto-sales/media/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--b:#022cdc;--d:#01188a;--k:#0a0b12;--l:#eef2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font:500 19px/1.55 Barlow,system-ui,sans-serif;color:#141a33;background:#fff;overflow-x:clip}
+.w{max-width:1140px;margin:0 auto;padding:0 22px}
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:5px solid var(--b)}
+.bar .w{display:flex;align-items:center;gap:20px;min-height:76px}
+.bar img{height:54px;display:block}
+.bar nav{margin-left:auto;display:flex;gap:22px}
+.bar nav a{color:#141a33;font-weight:700;text-decoration:none}
+.bt{display:inline-block;font:400 22px/1 Anton,sans-serif;letter-spacing:.03em;color:#fff;background:var(--b);border:3px solid var(--b);border-radius:12px;padding:17px 24px;text-decoration:none;transition:transform .15s}
+.bt:hover{transform:translateY(-3px)}.bt.o{background:#fff;color:var(--b)}.bt.k{background:var(--k);border-color:var(--k)}
+.bar .bt{font-size:18px;padding:13px 18px;white-space:nowrap}
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--d)}
+.hero .ph{position:absolute;inset:0;background:url(../media/lot.jpg) center 38%/cover;animation:kb 18s ease-out both}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(1,24,138,.95) 0,rgba(2,44,220,.80) 42%,rgba(2,44,220,.12) 88%)}
+.hero .w{position:relative;z-index:2;padding-top:clamp(70px,12vw,140px);padding-bottom:clamp(76px,12vw,140px)}
+h1{font:400 clamp(58px,11.5vw,138px)/.93 Anton,sans-serif;letter-spacing:.005em;max-width:9.2em}
+.hero p{font-size:clamp(20px,2.6vw,26px);font-weight:600;max-width:23em;margin:22px 0 30px}
+.rw{display:flex;flex-wrap:wrap;gap:14px}
+.chk{height:40px;background:conic-gradient(#fff 25%,var(--k) 0 50%,#fff 0 75%,var(--k) 0) 0 0/40px 40px;animation:roll 3s linear infinite}
+h2{font:400 clamp(42px,6.8vw,78px)/1 Anton,sans-serif;color:var(--b)}
+section{padding:clamp(58px,8vw,96px) 0}
+.deal{list-style:none;margin-top:34px}
+.deal li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 40px;align-items:center;padding:26px 0;border-top:3px solid var(--b)}
+.deal li:last-child{border-bottom:3px solid var(--b)}
+.deal b{font:400 clamp(30px,4.4vw,48px)/1.05 Anton,sans-serif;color:var(--k)}
+.blue{background:var(--b);color:#fff}.blue h2{color:#fff}
+.blue .ld{max-width:36em;margin:14px 0 28px;font-size:21px}
+.tv{position:relative;border:10px solid #fff;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.tv video{width:100%;height:100%;display:block}
+.tv button{position:absolute;inset:0;width:100%;border:0;background:rgba(2,30,150,.14);cursor:pointer;display:grid;place-items:center}
+.tv span{width:clamp(80px,12vw,122px);aspect-ratio:1;border-radius:50%;background:var(--b);border:6px solid #fff;display:grid;place-items:center;animation:beat 1.02s ease-in-out infinite}
+.tv svg{width:46%;margin-left:9%}.tv.on button{display:none}
+.kinds{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 34px}
+.kinds span{font:400 clamp(24px,3.4vw,36px)/1 Anton,sans-serif;padding:14px 20px;border:3px solid var(--b);border-radius:12px;color:var(--b)}
+.kinds span:nth-child(even){background:var(--b);color:#fff}
+.tint{background:var(--l)}
+.go{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center}
+.go dl{margin:24px 0 28px}.go dt{font-weight:800;color:var(--b)}.go dd{font-size:21px;font-weight:600;margin-bottom:16px}
+.go dd a{color:inherit;text-decoration:none}
+.map{border:8px solid var(--b);border-radius:20px;overflow:hidden;height:440px;background:var(--l)}.map iframe{width:100%;height:100%;border:0;display:block}
+footer{background:var(--k);color:#fff;text-align:center;padding:40px 22px calc(96px + env(safe-area-inset-bottom))}
+footer img{width:220px;background:#fff;border-radius:14px;padding:14px 20px;margin-bottom:14px}
+#s{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;width:60px;height:60px;border-radius:50%;border:4px solid #fff;background:var(--b);box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;display:grid;place-items:center}
+#s svg{width:28px}#s.off .on,#s:not(.off) .of{display:none}
+.rv{opacity:0;transform:translateY(26px);transition:.6s cubic-bezier(.2,.8,.3,1)}.rv.in{opacity:1;transform:none}
+a:focus-visible,button:focus-visible{outline:4px solid var(--k);outline-offset:3px}
+@keyframes kb{from{transform:scale(1.12)}}@keyframes roll{to{background-position:80px 0}}@keyframes beat{50%{transform:scale(1.09)}}
+@media(max-width:760px){.bar nav{display:none}.bar .bt{margin-left:auto}.bar img{height:42px}.deal li,.go{grid-template-columns:minmax(0,1fr)}.hero:after{background:linear-gradient(180deg,rgba(1,24,138,.55),rgba(2,44,220,.90))}.map{height:340px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="w"><a href="#top"><img src="../media/logo.png" alt="Hatcher's Auto Sales"></a><nav><a href="#deal">Why Hatcher's</a><a href="#lot">On the lot</a><a href="#go">Find us</a></nav><a class="bt" href="tel:+12704696357">(270) 469-6357</a></div></div>
+<div class="hero" id="top"><div class="ph"></div><div class="w"><h1>Drive yours home tonight.</h1><p>Cars, trucks and SUVs, out on New Lebanon Road in Campbellsville.</p><div class="rw"><a class="bt o" href="https://hatchersautosales.net/" target="_blank" rel="noopener">See what's on the lot</a><a class="bt k" href="https://maps.google.com/?q=5911+New+Lebanon+Rd+Campbellsville+KY" target="_blank" rel="noopener">Get directions</a></div></div></div>
+<div class="chk"></div>
+<section id="deal"><div class="w"><h2 class="rv">Good rides. Easy yes.</h2><ul class="deal">
+<li class="rv"><b>In-house financing</b><span>Work it out right here at the lot, with the people selling you the vehicle.</span></li>
+<li class="rv"><b>No credit check needed</b><span>Rough credit or no credit, come talk to us.</span></li>
+<li class="rv"><b>Warranties available</b><span>Ask about the options on the one you pick.</span></li>
+<li class="rv"><b>Finished before it's sold</b><span>We check that everything works, from the wiring to the ignition.</span></li></ul></div></section>
+<section class="blue"><div class="w"><h2 class="rv">Turn it up.</h2><p class="ld rv">We've got our own song. Tap play and see if it gets stuck in your head.</p><div class="tv rv" id="tv"><video id="v" src="../media/drive-yours-home-tonight.mp4" poster="../media/poster.jpg" playsinline preload="metadata"></video><button id="p" aria-label="Play our commercial"><span><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 3.5v17l14.5-8.5z"/></svg></span></button></div><div class="rw" style="margin-top:24px"><a class="bt o" href="../media/drive-yours-home-tonight.mp4" target="_blank" rel="noopener">Tap to play full screen</a></div></div></section>
+<div class="chk"></div>
+<section id="lot"><div class="w"><h2 class="rv">On the lot</h2><div class="kinds rv"><span>Pickup trucks</span><span>SUVs</span><span>Sedans</span><span>Wagons</span><span>Convertibles</span><span>RVs and campers</span></div><p class="rv" style="max-width:34em;margin-bottom:26px;font-size:21px">Got one to trade? Bring it with you. We want your vehicle.</p><a class="bt rv" href="https://hatchersautosales.net/" target="_blank" rel="noopener">See what's on the lot</a></div></section>
+<section class="tint" id="go"><div class="w go"><div><h2 class="rv">Come see us.</h2><dl class="rv"><dt>Address</dt><dd>5911 New Lebanon Rd<br>Campbellsville, KY 42718</dd><dt>Call</dt><dd><a href="tel:+12704696357">(270) 469-6357</a></dd><dt>Hours</dt><dd>Monday to Friday, 8 to 5<br>Saturday, 9 to 1</dd></dl><div class="rw"><a class="bt" href="tel:+12704696357">Call the lot</a><a class="bt o" href="https://maps.google.com/?q=5911+New+Lebanon+Rd+Campbellsville+KY" target="_blank" rel="noopener">Get directions</a></div></div><div class="map"><iframe title="Map to Hatcher's Auto Sales" loading="lazy" src="https://maps.google.com/maps?q=5911%20New%20Lebanon%20Rd%2C%20Campbellsville%2C%20KY%2042718&z=13&output=embed"></iframe></div></div></section>
+<footer><img src="../media/logo.png" alt="Hatcher's Auto Sales"><p>5911 New Lebanon Rd, Campbellsville, KY 42718</p></footer>
+<button id="s" class="off" aria-label="Turn the music on or off"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="#fff"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="of" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<script>
+(function(){
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
+var a=new Audio('../media/song.mp3'),s=document.getElementById('s'),v=document.getElementById('v'),t=document.getElementById('tv'),f,st=false,user=false;a.preload='none';a.loop=true;a.volume=0;
+function mark(){s.classList.toggle('off',a.paused)}
+function fade(to,ms,cb){clearInterval(f);var b=a.volume,n=0,k=ms/40;f=setInterval(function(){n++;a.volume=Math.max(0,Math.min(1,b+(to-b)*n/k));if(n>=k){clearInterval(f);cb&&cb()}},40)}
+function play(){if(!v.paused)return;var p=a.play();p&&p.then(function(){st=true;off();fade(.18,1800);mark()}).catch(mark)}
+function stop(){fade(0,300,function(){a.pause();mark()})}
+function kick(e){if(st||user||(e.target.closest&&e.target.closest('#s,#p')))return;play()}
+var ev=['pointerup','touchend','click','keydown','scroll'];function off(){ev.forEach(function(n){removeEventListener(n,kick,true)})}ev.forEach(function(n){addEventListener(n,kick,{capture:true,passive:true})});
+a.addEventListener('play',mark);a.addEventListener('pause',mark);
+s.onclick=function(){user=true;off();if(a.paused)play();else stop()};
+document.getElementById('p').onclick=function(){user=true;off();if(!a.paused)stop();t.classList.add('on');v.controls=true;v.play()};
+v.addEventListener('ended',function(){t.classList.remove('on');v.controls=false;v.load()});
+document.addEventListener('visibilitychange',function(){if(document.hidden&&!a.paused){a.pause();mark()}});
+})();
+</script>
+</body></html>
