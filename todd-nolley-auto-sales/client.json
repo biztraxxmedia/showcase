@@ -1,6 +1,6 @@
 {
   "name": "Todd Nolley Auto Sales",
-  "kicker": "Made for you \u00b7 Holiday 2026",
+  "kicker": "Made for you · Holiday 2026",
   "title": "Your Holiday",
   "title_accent": "Media Package",
   "logo": "../assets/todd-nolley-auto-sales/site/logo.png",
@@ -15,13 +15,13 @@
     "on": "#ffffff"
   },
   "featured": {
-    "file": "../videos/todd-nolley-auto-sales/workshop-claymation.mp4",
-    "poster": "../posters/todd-nolley-auto-sales/workshop-claymation.jpg",
-    "title": "Workshop Claymation Commercial",
-    "kind": "New \u00b7 Christmas",
-    "headline": "Some things you can't",
-    "headline_accent": "build in a workshop",
-    "text": "A claymation Christmas spot made just for Todd Nolley Auto Sales."
+    "file": "../videos/todd-nolley-auto-sales/new-year-new-ride-visualizer.mp4",
+    "poster": "../posters/todd-nolley-auto-sales/new-year-new-ride-visualizer.jpg",
+    "title": "New Year, New Ride",
+    "kind": "New · New Year's",
+    "headline": "New Year,",
+    "headline_accent": "New Ride",
+    "text": "A New Year song made just for Todd Nolley Auto Sales."
   },
   "commercials": [
     {
@@ -47,6 +47,12 @@
       "title": "Your Adventure Starts",
       "kind": "Song",
       "poster": "../posters/todd-nolley-auto-sales/your-adventure-starts-clean.jpg"
+    },
+    {
+      "file": "../videos/todd-nolley-auto-sales/workshop-claymation.mp4",
+      "title": "Workshop Claymation Commercial",
+      "kind": "Christmas",
+      "poster": "../posters/todd-nolley-auto-sales/workshop-claymation.jpg"
     }
   ],
   "songs": [
