@@ -17,7 +17,7 @@ T.forEach(function(t,i){var b=document.createElement('button');b.onclick=functio
 main.onclick=function(){list.hidden=!list.hidden};
 w.appendChild(main);w.appendChild(list);
 function add(){document.body.appendChild(w);mark()}
-var auto=false;function kick(e){if(auto)return;if(e&&e.target&&w.contains(e.target)){auto=true;return}auto=true;if(cur<0){au.src=T[0][1];var p=au.play();if(p&&p.catch)p.catch(function(){});cur=0;mark()}}
+var auto=true;function kick(e){if(auto)return;if(e&&e.target&&w.contains(e.target)){auto=true;return}auto=true;if(cur<0){au.src=T[0][1];var p=au.play();if(p&&p.catch)p.catch(function(){});cur=0;mark()}}
 ['pointerdown','touchstart','keydown','click'].forEach(function(n){window.addEventListener(n,kick,{capture:true,passive:true})});
 if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
 })();
