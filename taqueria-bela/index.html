@@ -23,19 +23,17 @@ h2,h3,p{margin:0;font-weight:400;text-wrap:balance}h2{font:400 clamp(42px,8vw,82
 #lady{position:absolute;left:50%;top:0;height:min(84svh,128vw);width:auto;aspect-ratio:1060/1270;transform:translateX(-50%);touch-action:pan-y;-webkit-mask-image:linear-gradient(#000 74%,transparent 97%);mask-image:linear-gradient(#000 74%,transparent 97%)}
 
 .tx{position:relative;margin-top:auto;text-align:center;padding:0 16px 30px;pointer-events:none}.tx .b{pointer-events:auto}
-.tq{font:400 clamp(27px,6.4vw,54px)/1 Rye,Georgia,serif;letter-spacing:.14em;margin-right:-.14em;color:#fff}
-h1{margin:0;font-weight:400}.be{display:flex;justify-content:center;align-items:flex-end;font:400 clamp(104px,28vw,236px)/.8 Alfa,Rockwell,serif;margin:.06em 0 .12em}
-.be i{font-style:normal;display:block;text-shadow:0 .035em 0 rgba(0,0,0,.45)}.be i:nth-child(1){color:var(--red)}.be i:nth-child(2){color:var(--org);font-size:.8em}.be i:nth-child(3){color:var(--pnk);font-size:.8em}.be i:nth-child(4){color:#18a4cf}
-.up .be i{animation:dr .75s cubic-bezier(.2,1.7,.4,1) both}.up .be i:nth-child(2){animation-delay:.1s}.up .be i:nth-child(3){animation-delay:.2s}.up .be i:nth-child(4){animation-delay:.3s}
+h1{margin:0}.lg{display:block;position:relative;width:min(86vw,64svh,600px);aspect-ratio:895/455;margin:0 auto}.lg img{position:absolute;inset:0;width:100%;height:100%;}
+.up .lg img+img{animation:dr .75s cubic-bezier(.2,1.7,.4,1) both}.up .lg img:nth-child(3){animation-delay:.1s}.up .lg img:nth-child(4){animation-delay:.2s}.up .lg img:nth-child(5){animation-delay:.3s}
 @keyframes dr{0%{transform:translateY(-130%) rotate(-14deg);opacity:0}35%{opacity:1}}
 .go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}.tap{display:inline-block;color:var(--gold);font:400 clamp(22px,4vw,30px)/1.1 Rye,serif;margin-top:16px;transition:opacity .3s}.up .tap{opacity:0;height:0;margin:0}
-.pt{position:absolute;pointer-events:none;left:0;top:0;width:34px;height:54px;z-index:3}
-@media(min-width:960px) and (min-aspect-ratio:11/10){#lady{left:auto;right:2vw;transform:none;height:108svh;top:1svh}.tx{margin:auto 0;text-align:left;width:50vw;padding:0 0 0 5vw}.be,.go{justify-content:flex-start}.be{font-size:min(19vw,34svh)}.tq{font-size:min(4.4vw,8svh)}}
+.lg img{pointer-events:none}.pt{position:absolute;pointer-events:none;left:0;top:0;width:34px;height:54px;z-index:3}
+@media(min-width:960px) and (min-aspect-ratio:11/10){#lady{left:auto;right:2vw;transform:none;height:108svh;top:1svh}.tx{margin:auto 0;text-align:left;width:50vw;padding:0 0 0 5vw}.go{justify-content:flex-start}.lg{width:min(44vw,84svh);margin:0}}
 @media(max-width:420px){.go .b{font-size:20px;padding-inline:20px}}
 </style>
 <header class="hero" id="hero"><svg class="ghost" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M150 330c-60 0-90-60-60-105-45-45-10-125 55-118 15-62 105-72 135-17 60-30 125 25 100 88 60 28 55 118-8 135 5 62-70 98-115 55-35 45-105 25-107-38zM880 640c-70-60-70-190 0-280 70 90 70 220 0 280zM880 640v230M120 900c-55-55-55-170 0-250 55 80 55 195 0 250zM760 170c-50-12-90-60-90-110 60 0 105 45 90 110z"/></svg>
 <svg id="lady" role="img" aria-label="The painted sugar skull lady from the Taqueria Bela truck, with marigold petals around her head"></svg>
-<div class="tx"><h1 aria-label="Taqueria Bela"><span class="tq">TAQUERIA</span><span class="be" aria-hidden="true"><i>B</i><i>E</i><i>L</i><i>A</i></span></h1><p>Authentic Mexican food, made in the black truck.</p>
+<div class="tx"><h1 class="lg" aria-label="Taqueria Bela"><img src="lt.webp" alt=""><img src="lb.webp" alt=""><img src="le.webp" alt=""><img src="ll.webp" alt=""><img src="la.webp" alt=""></h1><p>Authentic Mexican food, made in the black truck.</p>
 <div class="go"><a class="b" href="https://taqueriabelafoodtruck.toast.site/order" target="_blank" rel="noopener">Order online</a><a class="b o" href="tel:+12703084394">(270) 308-4394</a></div><span class="tap" id="tap">Tap to wake her up</span></div></header>
 
 <style>
@@ -54,25 +52,29 @@ h1{margin:0;font-weight:400}.be{display:flex;justify-content:center;align-items:
 <path d="M100 300c0 92 74 146 200 146s200-54 200-146c0 24-90 44-200 44s-200-20-200-44z" fill="#123e86"/><path d="M113 350c62 28 312 28 374 0l-14 28c-62 24-284 24-346 0z" fill="#ffb52e"/><path d="M150 402l22-18 22 18 22-18 22 18 22-18 22 18 22-18 22 18 22-18 22 18 22-18 22 18 22-18 18 14" fill="none" stroke="#18a4cf" stroke-width="7" stroke-linejoin="round"/><path class="dr" d="M408 214c-9 14-9 26 0 26s9-12 0-26z" fill="#a51c0e"/><path class="dr" d="M372 222c-7 11-7 21 0 21s7-10 0-21z" fill="#a51c0e"/></svg><span class="hint">Tap to dip it</span></button></div></section>
 
 <style>
+.ph2{display:grid;grid-template-columns:1fr 1fr;background:var(--blk)}.ph2 img{display:block;width:100%;height:min(74vw,760px);object-fit:cover}
+</style><div class="ph2"><img src="birria.jpg" alt="Three quesabirria tacos with a cup of beef broth, cilantro and lime"><img src="tacos.jpg" alt="Four street tacos with onion, cilantro, radish, cucumber and lime"></div>
+<style>
 .menu{background:var(--cream);color:#1c0f16;padding:clamp(54px,8vw,100px) 0}.menu h2{color:var(--red)}
 .g{display:grid;gap:0 56px;margin-top:22px}.i{padding:20px 0;border-bottom:3px dotted #c98f4a}
 .i h3{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font:400 clamp(26px,4.4vw,34px)/1.08 Alfa,Rockwell,serif}.i:nth-child(5n+1) h3{color:var(--red)}.i:nth-child(5n+2) h3{color:#c2500a}.i:nth-child(5n+3) h3{color:#c31f63}.i:nth-child(5n+4) h3{color:#0a6f8a}.i:nth-child(5n) h3{color:#2f7a22}.i h3 span+span,.sd li span+span{flex:none}.i p{margin-top:7px;max-width:46ch}
-.small{margin-top:28px}
+.small{margin-top:28px}.meat{background:var(--red);color:#fff;border-radius:22px;padding:clamp(24px,4vw,44px);margin-top:44px}.meat h2{color:#fff;font-size:clamp(34px,6vw,58px)}.meat ul{list-style:none;padding:0;margin:14px 0 0;columns:2;column-gap:clamp(16px,4vw,44px)}.meat li{overflow-wrap:normal;break-inside:avoid;padding:7px 0;font:400 clamp(19px,3.6vw,30px)/1.15 Alfa,serif}.meat small{display:block;font:500 18px/1.3 Zilla,serif;color:#ffe3c2;margin-top:2px}
+.combo{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:space-between;margin-top:22px;padding:22px 0;border-block:6px solid var(--gold);font:400 clamp(27px,4.8vw,42px)/1.1 Alfa,serif;color:#0a6f8a}.combo b{font-weight:400;color:#c31f63}
 .sd{background:#0a6f8a;color:#fff;padding:clamp(48px,7vw,84px) 0}.sd .g{margin-top:0;gap:44px 56px}.sd h2{font-size:clamp(36px,6vw,56px);color:var(--gold);margin-bottom:12px}
 .sd li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;font-weight:700;font-size:21px;border-bottom:2px solid rgba(255,255,255,.22)}.sd ul{list-style:none;margin:0;padding:0}
 @media(min-width:760px){.g{grid-template-columns:1fr 1fr}}
 </style>
-<section class="menu" id="menu"><div class="w"><h2>From the window</h2><div class="g" id="m"></div><p class="small">Some days there are chicken tamales and cake, too. The online order page shows what's in today.</p></div></section>
+<section class="menu" id="menu"><div class="w"><h2>From the window</h2><div class="g" id="m"></div><div class="combo"><span>Make it a combo with rice and beans</span><b>+$2.99</b></div><div class="meat"><h2>Pick your meat</h2><ul><li>Steak</li><li>Chicken</li><li>Al pastor<small>Pork with pineapple</small></li><li>Chorizo<small>Mexican sausage</small></li><li>Lengua<small>Cow tongue</small></li><li>Barbacoa<small>Beef stew</small></li><li>Birria<small>Seasoned beef stew</small></li><li>Campechano<small>Steak and chorizo</small></li></ul></div><p class="small">Some days there are chicken tamales with mole or green salsa, and Dubai chocolate cake. The online order page shows what's in today.</p></div></section>
 <section class="sd"><div class="w g"><div><h2>Aguas frescas and drinks</h2><ul id="d"></ul></div><div><h2>On the side</h2><ul id="s"></ul></div></div></section>
 
 <style>
 .find{position:relative;padding:clamp(60px,9vw,120px) 0 130px;text-align:center;overflow:hidden}.find h2{color:var(--gold)}.find .ad{font:400 clamp(34px,7.4vw,80px)/1.02 Alfa,serif;margin:22px auto 12px;color:#fff}.find p{font-size:22px}.find .go{justify-content:center!important}
 .find .ph{display:inline-block;font:400 clamp(42px,10.5vw,118px)/1 Alfa,serif;color:var(--pnk);text-decoration:none;margin:40px 0 10px}
-.ring{position:absolute;left:50%;bottom:-190px;width:360px;height:360px;margin-left:-180px}
+.tr{display:block;width:min(100%,820px);margin:30px auto 34px;border-radius:20px;border:8px solid var(--gold)}
 </style>
-<section class="find" id="find"><div class="w"><h2>Look for her on the truck</h2><p class="ad">704 S. Columbia Ave.<br>Campbellsville</p><p>Open every day, 11 am to 8 pm</p>
+<section class="find" id="find"><div class="w"><h2>Look for her on the truck</h2><img class="tr" src="truck.jpg" alt="The black Taqueria Bela truck with the sugar skull lady painted on the side"><p class="ad">704 S. Columbia Ave.<br>Campbellsville</p><p>Open every day, 11 am to 8 pm</p>
 <div class="go"><a class="b" href="https://www.google.com/maps/dir/?api=1&destination=Taqueria+Bela,+704+S+Columbia+Ave,+Campbellsville,+KY+42718" target="_blank" rel="noopener">Get directions</a><a class="b o" href="https://taqueriabelafoodtruck.toast.site/order" target="_blank" rel="noopener">Order online</a></div>
-<a class="ph" href="tel:+12703084394">(270) 308-4394</a><p><a href="mailto:taqueriabela@gmail.com">taqueriabela@gmail.com</a></p></div></section>
+<a class="ph" href="tel:+12703084394">(270) 308-4394</a><p><a href="mailto:taqueriabela@gmail.com">taqueriabela@gmail.com</a></p><p style="margin-top:8px"><a href="https://www.instagram.com/taqueria.bela/" target="_blank" rel="noopener">taqueria.bela on Instagram</a></p></div></section>
 <script src="lady.js"></script>
 <script>
 {const $=i=>document.getElementById(i),M=[['Tacos','$3.75 each','Handmade tortilla or street taco with your choice of meat, cilantro and onion.'],['Quesabirria pizza','$13','Two 8 inch flour tortillas with beef birria, cheese, cilantro and onion. Beef broth on the side.'],['Burrito','$13','14 inch flour tortilla with your choice of meat, rice, refried beans, cilantro, onion and cheese.'],['Torta','$13','Mexican sandwich with your choice of meat, mayo, refried beans, lettuce, tomato, onion, cheese and pickled jalapeño.'],['Quesadilla','$7.50','8 inch flour tortilla with your choice of meat and cheese.'],['Protein bowl','$13','Your choice of meat, white rice, black beans, lettuce, onion, cheese and creamy chipotle sauce.'],['Chicken teriyaki bowl','$13','Grilled onion, grilled jalapeño and white rice with teriyaki sauce.'],['Protein, rice and cheese dip','$12','Your choice of meat. Get it with chicken for $11.']],
