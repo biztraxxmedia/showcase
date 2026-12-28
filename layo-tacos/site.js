@@ -22,7 +22,7 @@ const A=$('a'),V=$('v');let ctx,gain,opened=0,mute=false,openAt=0;
 const vol=(v,s)=>{if(gain){const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(v,t+s)}else A.volume=v};
 const btn=()=>{const off=mute||A.paused;$('snd').classList.toggle('m',off);$('snd').setAttribute('aria-label',off?'Play the song':'Mute the song')};
 function play(){mute=false;if(!ctx)try{ctx=new(window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=0;ctx.createMediaElementSource(A).connect(gain);gain.connect(ctx.destination)}catch(e){gain=null}
- ctx&&ctx.resume&&ctx.resume();if(A.ended)A.currentTime=0;const p=A.play();p&&p.catch(()=>{});vol(.32,2.2);btn()}
+ ctx&&ctx.resume&&ctx.resume();if(A.ended)A.currentTime=0;const p=A.play();p&&p.catch(()=>{});vol(.32,.5);btn()}
 function open(){if(opened)return;opened=1;openAt=performance.now();burst();if(V.paused)play()}
 $('snd').onclick=e=>{e.stopPropagation();if(!opened)return open();if(A.paused||A.ended)return play();mute=!mute;vol(mute?0:.32,.25);btn()};
 A.onended=A.onpause=A.onplaying=btn;window.duck=v=>{if(!A.paused&&!mute)vol(v,.35)};
@@ -48,7 +48,7 @@ function shutter(q){// roll-up door in the serving window, q 0 shut .. 1 open
 function paint(now){
  x.setTransform(S,0,0,S,-X0*S,-Y0*S);
  if(Y0<-60)x.drawImage(BG,0,0,BG.width,3,-107,Y0-2,BG.width,-60-Y0+4);x.drawImage(BG,-107,-60);
- const on=!A.paused&&!A.ended&&A.currentTime>0;let t;if(on){t=A.currentTime;if(Math.abs(t-ct)<.16)t=lerp(ct,t,.35);ct=t}else t=(now/1000*.55)%30;
+ const on=!A.paused&&!A.ended&&A.currentTime>0;let t;if(on){t=A.currentTime+19.79;if(Math.abs(t-ct)<.16)t=lerp(ct,t,.35);ct=t}else t=(now/1000*.55)%30;
  const s=on?sing(t).o:0,lv=calm?0:on?1:.16,k=opened?(now-openAt)/1000:-1,q=opened==1?(calm?1:Math.min(1,eo(clamp(k/.7)))):0;
  ORD.forEach((n,i)=>{let[a,b,w]=RL[n];const H=n==='hat';if(H&&!opened)return;let j=jig(t,i)*(H?10:44)*lv,r=Math.sin(Math.PI*(beat(t).i+beat(t).p)+i*1.7)*(H?.03:.055)*(on?1:.4)*(calm?0:1),sq=1-(j<2&&on?pulse(t)*.05:0);
   if(!H&&k>=0&&k<.75&&!calm){const p=clamp((k-i*.05)/.55);j+=Math.sin(Math.PI*p)*120}
