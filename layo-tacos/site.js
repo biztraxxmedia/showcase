@@ -25,7 +25,7 @@ function play(){mute=false;if(!ctx)try{ctx=new(window.AudioContext||window.webki
  ctx&&ctx.resume&&ctx.resume();if(A.ended)A.currentTime=0;const p=A.play();p&&p.catch(()=>{});vol(.32,2.2);btn()}
 function open(){if(opened)return;opened=1;openAt=performance.now();burst();if(V.paused)play()}
 $('snd').onclick=e=>{e.stopPropagation();if(!opened)return open();if(A.paused||A.ended)return play();mute=!mute;vol(mute?0:.32,.25);btn()};
-A.onended=A.onpause=A.onplaying=btn;
+A.onended=A.onpause=A.onplaying=btn;window.duck=v=>{if(!A.paused&&!mute)vol(v,.35)};
 $('c').onclick=()=>{if(!opened)open();else if(A.ended||A.paused){burst();play()}else burst()};$('open').onclick=open;
 addEventListener('click',e=>{if(!e.target.closest('a,video,#fs,#snd,#c,#open'))open()});
 V.onplay=()=>{A.pause();opened=opened||1};
