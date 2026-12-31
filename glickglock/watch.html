@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050714">
+<title>GlickGlock — Watch Video</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; background: #050714; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100svh;
+    display: flex; align-items: center; justify-content: center;
+    padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    background: radial-gradient(circle at center, #10152f, #050714 75%);
+    color: #eaf4ff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    text-align: center;
+  }
+  main { width: 100%; max-width: 1200px; }
+  h1 { margin: 0 0 6px; font-size: clamp(30px, 6vw, 48px); letter-spacing: .14em; text-transform: uppercase; }
+  p { margin: 0 0 24px; color: #b7c4dc; font-size: 16px; }
+  video { display: block; width: 100%; max-height: 72vh; object-fit: contain; aspect-ratio: 16 / 9; background: #000; border: 1px solid rgba(0,245,255,.3); border-radius: 12px; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+  a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: 999px; border: 1px solid rgba(0,245,255,.6); color: #fff; background: rgba(0,245,255,.16); font-size: 17px; font-weight: 600; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  a:focus-visible { outline: 3px solid #ffbe0b; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GlickGlock</h1>
+  <p>3D DAW Visualizer · Full video</p>
+  <video controls playsinline webkit-playsinline preload="metadata" poster="poster.jpg">
+    <source src="GlickGlock_Visualizer.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="GlickGlock_Visualizer.mp4">Open the MP4</a>.
+  </video>
+  <nav aria-label="Visualizer links">
+    <a href="./">Open interactive visualizer</a>
+  </nav>
+</main>
+</body>
+</html>
