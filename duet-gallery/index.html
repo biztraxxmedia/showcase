@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101114">
+<title>Duet Videos</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+html{background:#101114;color:#f3f3f5;color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #8ec5ff;outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+.wrap{max-width:1200px;margin:0 auto;padding:18px 20px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+h1{font-size:22px;margin:0;letter-spacing:-.02em}
+h2{font-size:21px;margin:36px 0 16px}
+h3{font-size:15px;margin:22px 0 10px;color:#c5c8d0;font-weight:600}
+header button{background:#22242a;border:1px solid #383b44;border-radius:10px;padding:10px 14px;font-size:15px}
+.player{width:100%}
+.stage{display:flex;align-items:center;justify-content:center;height:min(70vh,1000px);height:min(70svh,1000px);min-height:260px;background:#08090b;border-radius:16px;overflow:hidden;touch-action:pan-y}
+video{display:block;width:100%;height:100%;object-fit:contain;background:#000;border:0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:680px;margin:12px auto 0}
+.nav button{min-height:48px;min-width:116px;border:1px solid #3d404a;background:#24262d;border-radius:12px;padding:10px 18px;font-size:17px;font-weight:600}
+.nav button:not(:disabled):active{background:#383b46}
+#counter{font-size:17px;font-variant-numeric:tabular-nums;color:#d0d2da;white-space:nowrap}
+.info{text-align:center;max-width:780px;margin:16px auto 0;min-height:96px;overflow-wrap:anywhere}
+#business{font-size:24px;margin:0 0 6px;line-height:1.25}
+#description{font-size:17px;margin:0 0 6px;color:#d4d5dc;line-height:1.4}
+#duration{font-size:15px;margin:0;color:#a9adb8;font-variant-numeric:tabular-nums}
+#error{color:#ffb4ac;text-align:center;margin:10px 0 0}
+[hidden]{display:none!important}
+.collection{scroll-margin-top:12px;border-top:1px solid #2b2d34;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.thumb{display:block;width:100%;min-width:0;text-align:left;padding:0;overflow:hidden;background:#1b1d22;border:2px solid transparent;border-radius:12px}
+.thumb[aria-current="true"]{border-color:#8ec5ff;background:#222b36}
+.thumb .image{position:relative;display:block;background:#090a0c;height:200px}
+.thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.num,.time{position:absolute;bottom:6px;background:rgba(0,0,0,.78);border-radius:6px;padding:3px 6px;font-size:12px;font-variant-numeric:tabular-nums}
+.num{left:6px}.time{right:6px}
+.label{display:block;padding:10px;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.label strong{display:block;font-weight:600;margin-bottom:3px}
+.label span{display:block;color:#b9bcc6;font-size:13px}
+@media(orientation:landscape) and (min-width:700px){
+ .wrap{padding-top:12px}
+ header{margin-bottom:10px}
+ .stage{height:calc(100vh - 225px);height:calc(100svh - 225px);min-height:320px;max-height:1000px}
+ .nav{margin-top:10px}
+ .info{margin-top:10px;min-height:0}
+ #business{font-size:21px;margin-bottom:3px}
+ #description{font-size:16px;margin-bottom:2px}
+}
+@media(max-width:600px){
+ .wrap{padding:12px 12px 32px}
+ h1{font-size:19px}
+ .stage{height:58vh;height:58svh;border-radius:10px}
+ .nav button{min-width:0;padding:10px 14px;font-size:16px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #business{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Duet Videos</h1><button id="browse" type="button">Browse all videos</button></header>
+<main>
+<section class="player" id="player" aria-label="Video player">
+<div class="stage" id="stage">
+<video id="video" controls playsinline webkit-playsinline preload="metadata"></video>
+</div>
+<nav class="nav" aria-label="Video navigation">
+<button id="prev" type="button">&#8249; Previous</button>
+<span id="counter" aria-live="polite"></span>
+<button id="next" type="button">Next &#8250;</button>
+</nav>
+<div class="info" id="info" aria-live="polite">
+<h2 id="business" style="margin-bottom:6px"></h2>
+<p id="description"></p>
+<p id="duration"></p>
+<p id="error" hidden>This video could not be loaded. Please try again or choose another video.</p>
+</div>
+</section>
+<section class="collection" id="collection" aria-label="All videos"></section>
+</main>
+</div>
+<script id="video-data" type="application/json">[
+ {
+  "file": "Layo_Tacos_Commercial_2.mp4",
+  "business": "Layo Tacos",
+  "description": "Second commercial, cut-paper style (light copy)",
+  "duration": "34.84 s",
+  "section": "One-off commercials",
+  "src": "../videos/duet/Layo_Tacos_Commercial_2.mp4",
+  "thumb": "thumbs/Layo_Tacos_Commercial_2.jpg",
+  "seconds": 34.837,
+  "width": 1920,
+  "height": 1080
+ },
+ {
+  "file": "Highway_80_Sung_Commercial.mp4",
+  "business": "Highway 80 Body Shop",
+  "description": "Portrait sung commercial (iPad copy)",
+  "duration": "33.60 s",
+  "section": "One-off commercials",
+  "src": "../videos/duet/Highway_80_Sung_Commercial.mp4",
+  "thumb": "thumbs/Highway_80_Sung_Commercial.jpg",
+  "seconds": 33.6,
+  "width": 1080,
+  "height": 1440
+ },
+ {
+  "file": "Highway_80_Wrecked_to_Repaired_v1.mp4",
+  "business": "Highway 80 Body Shop",
+  "description": "Wrecked to Repaired, spoken version 1 (iPad copy)",
+  "duration": "37.52 s",
+  "section": "One-off commercials",
+  "src": "../videos/duet/Highway_80_Wrecked_to_Repaired_v1.mp4",
+  "thumb": "thumbs/Highway_80_Wrecked_to_Repaired_v1.jpg",
+  "seconds": 37.522993,
+  "width": 1080,
+  "height": 1440
+ },
+ {
+  "file": "Highway_80_Wrecked_to_Repaired_v2.mp4",
+  "business": "Highway 80 Body Shop",
+  "description": "Wrecked to Repaired, spoken version 2 (iPad copy)",
+  "duration": "37.52 s",
+  "section": "One-off commercials",
+  "src": "../videos/duet/Highway_80_Wrecked_to_Repaired_v2.mp4",
+  "thumb": "thumbs/Highway_80_Wrecked_to_Repaired_v2.jpg",
+  "seconds": 37.522993,
+  "width": 1080,
+  "height": 1440
+ },
+ {
+  "file": "Hatchers_Hometown_Lot_v1.mp4",
+  "business": "Hatcher's Auto Sales",
+  "description": "Hometown Lot, video-game commercial, version 1 (iPad copy)",
+  "duration": "28.27 s",
+  "section": "One-off commercials",
+  "src": "../videos/duet/Hatchers_Hometown_Lot_v1.mp4",
+  "thumb": "thumbs/Hatchers_Hometown_Lot_v1.jpg",
+  "seconds": 28.266667,
+  "width": 1920,
+  "height": 1080
+ },
+ {
+  "file": "Hatchers_Hometown_Lot_v2.mp4",
+  "business": "Hatcher's Auto Sales",
+  "description": "Hometown Lot, video-game commercial, version 2 (iPad copy)",
+  "duration": "28.27 s",
+  "section": "One-off commercials",
+  "src": "../videos/duet/Hatchers_Hometown_Lot_v2.mp4",
+  "thumb": "thumbs/Hatchers_Hometown_Lot_v2.jpg",
+  "seconds": 28.266667,
+  "width": 1920,
+  "height": 1080
+ },
+ {
+  "file": "Anchor_Auto_Sales_Well_Get_You_There.mp4",
+  "business": "Anchor Auto Sales",
+  "description": "We'll Get You There, original cut (light copy)",
+  "duration": "54.77 s",
+  "section": "One-off commercials",
+  "src": "../videos/duet/Anchor_Auto_Sales_Well_Get_You_There.mp4",
+  "thumb": "thumbs/Anchor_Auto_Sales_Well_Get_You_There.jpg",
+  "seconds": 54.766667,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Anchor_Auto_Sales_Well_Get_You_There_CUT2.mp4",
+  "business": "Anchor Auto Sales",
+  "description": "We'll Get You There, cut 2 (light copy)",
+  "duration": "54.78 s",
+  "section": "One-off commercials",
+  "src": "../videos/duet/Anchor_Auto_Sales_Well_Get_You_There_CUT2.mp4",
+  "thumb": "thumbs/Anchor_Auto_Sales_Well_Get_You_There_CUT2.jpg",
+  "seconds": 54.784,
+  "width": 1080,
+  "height": 1920
+ },
+ {
+  "file": "Anchor_Dealer_Solutions_Commercial.mp4",
+  "business": "Anchor Dealer Solutions",
+  "description": "Vertical commercial (light copy)",
+  "duration": "25.03 s",
+  "section": "One-off commercials",
+  "src": "../videos/duet/Anchor_Dealer_Solutions_Commercial.mp4",
+  "thumb": "thumbs/Anchor_Dealer_Solutions_Commercial.jpg",
+  "seconds": 25.033333,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Moose_10_Commercial_Effects.mp4",
+  "business": "Moose / demo",
+  "description": "10 commercial effects reel (full quality; previously downloaded copy)",
+  "duration": "68.00 s",
+  "section": "One-off commercials",
+  "src": "../videos/duet/Moose_10_Commercial_Effects.mp4",
+  "thumb": "thumbs/Moose_10_Commercial_Effects.jpg",
+  "seconds": 68.0,
+  "width": 1080,
+  "height": 1440
+ },
+ {
+  "file": "Auto_Smart_of_Campbellsville_Christmas.mp4",
+  "business": "Auto Smart of Campbellsville",
+  "description": "Christmas vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/Auto_Smart_of_Campbellsville_Christmas.mp4",
+  "thumb": "thumbs/Auto_Smart_of_Campbellsville_Christmas.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Auto_Smart_of_Campbellsville_NewYears.mp4",
+  "business": "Auto Smart of Campbellsville",
+  "description": "New Year's vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/Auto_Smart_of_Campbellsville_NewYears.mp4",
+  "thumb": "thumbs/Auto_Smart_of_Campbellsville_NewYears.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Executive_Motors_Christmas.mp4",
+  "business": "Executive Motors",
+  "description": "Christmas vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/Executive_Motors_Christmas.mp4",
+  "thumb": "thumbs/Executive_Motors_Christmas.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Executive_Motors_NewYears.mp4",
+  "business": "Executive Motors",
+  "description": "New Year's vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/Executive_Motors_NewYears.mp4",
+  "thumb": "thumbs/Executive_Motors_NewYears.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Hatchers_Auto_Sales_Christmas.mp4",
+  "business": "Hatcher's Auto Sales",
+  "description": "Christmas vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/Hatchers_Auto_Sales_Christmas.mp4",
+  "thumb": "thumbs/Hatchers_Auto_Sales_Christmas.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Hatchers_Auto_Sales_NewYears.mp4",
+  "business": "Hatcher's Auto Sales",
+  "description": "New Year's vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/Hatchers_Auto_Sales_NewYears.mp4",
+  "thumb": "thumbs/Hatchers_Auto_Sales_NewYears.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "JRR_Motor_Sales_Christmas.mp4",
+  "business": "JRR Motor Sales",
+  "description": "Christmas vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/JRR_Motor_Sales_Christmas.mp4",
+  "thumb": "thumbs/JRR_Motor_Sales_Christmas.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "JRR_Motor_Sales_NewYears.mp4",
+  "business": "JRR Motor Sales",
+  "description": "New Year's vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/JRR_Motor_Sales_NewYears.mp4",
+  "thumb": "thumbs/JRR_Motor_Sales_NewYears.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "L_n_W_Auto_Sales_Christmas.mp4",
+  "business": "L n W Auto Sales",
+  "description": "Christmas vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/L_n_W_Auto_Sales_Christmas.mp4",
+  "thumb": "thumbs/L_n_W_Auto_Sales_Christmas.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "L_n_W_Auto_Sales_NewYears.mp4",
+  "business": "L n W Auto Sales",
+  "description": "New Year's vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/L_n_W_Auto_Sales_NewYears.mp4",
+  "thumb": "thumbs/L_n_W_Auto_Sales_NewYears.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Mills_Motor_Sales_Christmas.mp4",
+  "business": "Mills Motor Sales",
+  "description": "Christmas vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/Mills_Motor_Sales_Christmas.mp4",
+  "thumb": "thumbs/Mills_Motor_Sales_Christmas.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Mills_Motor_Sales_NewYears.mp4",
+  "business": "Mills Motor Sales",
+  "description": "New Year's vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/Mills_Motor_Sales_NewYears.mp4",
+  "thumb": "thumbs/Mills_Motor_Sales_NewYears.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Nolley_Auto_Sales_Inc_Christmas.mp4",
+  "business": "Nolley Auto Sales Inc",
+  "description": "Christmas vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/Nolley_Auto_Sales_Inc_Christmas.mp4",
+  "thumb": "thumbs/Nolley_Auto_Sales_Inc_Christmas.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Nolley_Auto_Sales_Inc_NewYears.mp4",
+  "business": "Nolley Auto Sales Inc",
+  "description": "New Year's vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/Nolley_Auto_Sales_Inc_NewYears.mp4",
+  "thumb": "thumbs/Nolley_Auto_Sales_Inc_NewYears.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Taylor_County_Auto_Sales_Christmas.mp4",
+  "business": "Taylor County Auto Sales",
+  "description": "Christmas vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/Taylor_County_Auto_Sales_Christmas.mp4",
+  "thumb": "thumbs/Taylor_County_Auto_Sales_Christmas.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Taylor_County_Auto_Sales_NewYears.mp4",
+  "business": "Taylor County Auto Sales",
+  "description": "New Year's vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/Taylor_County_Auto_Sales_NewYears.mp4",
+  "thumb": "thumbs/Taylor_County_Auto_Sales_NewYears.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Thompson_Automotive_Sales_Christmas.mp4",
+  "business": "Thompson Automotive Sales",
+  "description": "Christmas vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/Thompson_Automotive_Sales_Christmas.mp4",
+  "thumb": "thumbs/Thompson_Automotive_Sales_Christmas.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Thompson_Automotive_Sales_NewYears.mp4",
+  "business": "Thompson Automotive Sales",
+  "description": "New Year's vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/Thompson_Automotive_Sales_NewYears.mp4",
+  "thumb": "thumbs/Thompson_Automotive_Sales_NewYears.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Todd_Nolley_Auto_Sales_Christmas.mp4",
+  "business": "Todd Nolley Auto Sales",
+  "description": "Christmas vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/Todd_Nolley_Auto_Sales_Christmas.mp4",
+  "thumb": "thumbs/Todd_Nolley_Auto_Sales_Christmas.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ },
+ {
+  "file": "Todd_Nolley_Auto_Sales_NewYears.mp4",
+  "business": "Todd Nolley Auto Sales",
+  "description": "New Year's vertical commercial",
+  "duration": "14.02 s",
+  "section": "Christmas / New Year's",
+  "src": "../videos/duet/Todd_Nolley_Auto_Sales_NewYears.mp4",
+  "thumb": "thumbs/Todd_Nolley_Auto_Sales_NewYears.jpg",
+  "seconds": 14.016,
+  "width": 720,
+  "height": 1280
+ }
+]</script>
+<script>
+(function(){
+"use strict";
+var items=JSON.parse(document.getElementById("video-data").textContent);
+var video=document.getElementById("video"), stage=document.getElementById("stage");
+var prev=document.getElementById("prev"), next=document.getElementById("next");
+var counter=document.getElementById("counter"), error=document.getElementById("error");
+var collection=document.getElementById("collection");
+var current=-1, buttons=[];
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function shortTime(s){s=Math.round(s);var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r;}
+var lastSection=null,lastBusiness=null,group=null;
+items.forEach(function(item,i){
+ if(item.section!==lastSection){collection.appendChild(el("h2",null,item.section));lastSection=item.section;lastBusiness=null;}
+ var biz=item.business||"";
+ if(!group||biz!==lastBusiness){collection.appendChild(el("h3",null,biz||"Additional videos"));group=el("div","grid");collection.appendChild(group);lastBusiness=biz;}
+ var b=el("button","thumb");b.type="button";b.setAttribute("aria-current","false");
+ var image=el("span","image"),img=el("img");
+ img.src=item.thumb;img.alt="";img.loading=i<6?"eager":"lazy";img.decoding="async";
+ image.appendChild(img);
+ image.appendChild(el("span","num",String(i+1)));
+ image.appendChild(el("span","time",shortTime(item.seconds)));
+ var label=el("span","label");
+ label.appendChild(el("strong",null,item.business||item.file));
+ if(item.description)label.appendChild(el("span",null,item.description));
+ b.appendChild(image);b.appendChild(label);
+ b.addEventListener("click",function(){show(i);window.scrollTo(0,0);});
+ group.appendChild(b);buttons.push(b);
+});
+function show(i){
+ if(i<0||i>=items.length)return;
+ var item=items[i];
+ video.pause();
+ current=i;
+ error.hidden=true;
+ // Fit the player to the video's shape while keeping it as large as possible.
+ video.dataset.ratio=String(item.width/item.height);
+ fit();
+ video.poster=item.thumb;
+ video.src=item.src;
+ video.load();
+ counter.textContent=(i+1)+" / "+items.length;
+ document.getElementById("business").textContent=item.business||item.file;
+ document.getElementById("description").textContent=item.description||"";
+ document.getElementById("duration").textContent=item.duration?(shortTime(item.seconds)+" ("+item.duration+")"):shortTime(item.seconds);
+ prev.disabled=i===0;next.disabled=i===items.length-1;
+ buttons.forEach(function(b,j){b.setAttribute("aria-current",j===i?"true":"false");});
+ try{history.replaceState(null,"","#"+encodeURIComponent(item.file));}catch(e){}
+}
+function fit(){
+ if(current<0)return;
+ var ratio=Number(video.dataset.ratio)||1;
+ var w=stage.clientWidth,h=stage.clientHeight;
+ if(w/h>ratio){video.style.height="100%";video.style.width=(h*ratio)+"px";}
+ else{video.style.width="100%";video.style.height=(w/ratio)+"px";}
+}
+prev.addEventListener("click",function(){show(current-1);});
+next.addEventListener("click",function(){show(current+1);});
+document.getElementById("browse").addEventListener("click",function(){collection.scrollIntoView({behavior:"smooth",block:"start"});});
+document.addEventListener("keydown",function(e){
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target===video)return;
+ if(e.key==="ArrowLeft"){e.preventDefault();show(current-1);}
+ if(e.key==="ArrowRight"){e.preventDefault();show(current+1);}
+});
+var start=null;
+function begin(e){
+ if(e.touches.length!==1){start=null;return;}
+ var t=e.touches[0],target=e.target;
+ if(target.closest&&target.closest("button,a,input")){start=null;return;}
+ // Leave the native video controls alone so dragging them does not change videos.
+ if(target===video){
+   var rect=video.getBoundingClientRect();
+   if(t.clientY>rect.bottom-64){start=null;return;}
+ }
+ start={x:t.clientX,y:t.clientY,time:Date.now()};
+}
+function end(e){
+ if(!start)return;
+ var t=e.changedTouches[0],s=start;start=null;
+ var dx=t.clientX-s.x,dy=t.clientY-s.y;
+ if(Math.abs(dx)>=55&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-s.time<1200){
+   show(current+(dx<0?1:-1));
+ }
+}
+var player=document.getElementById("player");
+player.addEventListener("touchstart",begin,{passive:true});
+player.addEventListener("touchend",end,{passive:true});
+player.addEventListener("touchcancel",function(){start=null;},{passive:true});
+video.addEventListener("error",function(){if(video.getAttribute("src"))error.hidden=false;});
+window.addEventListener("resize",fit);
+function fromHash(){
+ var name="";try{name=decodeURIComponent(location.hash.slice(1));}catch(e){}
+ for(var i=0;i<items.length;i++){if(items[i].file===name)return i;}
+ return 0;
+}
+window.addEventListener("hashchange",function(){var i=fromHash();if(i!==current)show(i);});
+if(items.length)show(fromHash());
+})();
+</script>
+</body>
+</html>
