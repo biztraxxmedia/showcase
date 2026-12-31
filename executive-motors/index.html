@@ -133,7 +133,7 @@ footer{padding:10px 0 50px;text-align:center;color:#77777f;font-size:14px}
 .modal video{width:100%;height:100%;object-fit:contain;background:#000}
 .modal .x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,20,22,.8);color:#fff;font:600 26px Barlow;cursor:pointer;z-index:2}
 .modal .nm{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font:800 16px "Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;color:#bbb;white-space:nowrap}
-@media (max-width:820px){.feature,.site{grid-template-columns:1fr}.feature{padding:20px}.browser iframe{height:360px}.top nav{display:none}}
+@media (max-width:820px){.feature,.site{grid-template-columns:1fr}.feature{padding:20px}.browser iframe{height:360px}.top nav{margin-left:0;flex:1;min-width:0}.top nav a{padding:8px 9px;font-size:15px}.top img{height:32px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .pkg{padding:80px 0 10px;text-align:center}
 .pkgk{display:inline-block;font:800 13px Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;background:#d4202c;color:#fff;padding:9px 18px;border-radius:999px;margin-bottom:18px}
@@ -183,6 +183,7 @@ footer{padding:10px 0 50px;text-align:center;color:#77777f;font-size:14px}
 .exf .exp{display:block;border-radius:22px;overflow:hidden;border:1px solid var(--line)}.exp img{display:block;width:100%}
 .ctr{max-width:620px;margin:0 auto}.ctr img{display:block;width:100%;border-radius:10px;background:#fff}
 .modal{flex-direction:column;gap:14px}.modal .box{width:auto;height:auto;aspect-ratio:auto;max-width:94vw;border-radius:16px;display:flex}.modal video{width:auto;height:auto;max-width:94vw;max-height:calc(100dvh - 170px);min-width:200px}#mvfs{position:static!important;transform:none!important;margin:0!important}.mb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+#weeks{scroll-margin-top:70px}.week{padding:34px 0 44px;border-top:1px solid var(--line)}.week.now{border-top:0}.wh{margin:0 0 26px}.wh h2,#holiday h2{font:400 clamp(36px,5.6vw,66px)/1 Cinzel,serif;text-transform:uppercase}.wh>p:last-child{color:#d0d0d6;font-size:18px;margin-top:10px}.wd{display:flex;align-items:center;gap:12px;font:700 clamp(20px,2.6vw,26px)/1 "Barlow Condensed";letter-spacing:.05em;color:var(--silver2);margin-bottom:12px}.wd b{background:#fff;color:#0b0b0c;font-weight:800;padding:6px 12px;border-radius:999px;font-size:.8em}.ws{font:700 clamp(24px,3vw,32px)/1.1 "Barlow Condensed";letter-spacing:.02em;margin:44px 0 4px}.wp{color:var(--mute);margin-bottom:18px}
 #holiday{padding-bottom:0}#holiday .sh{margin-bottom:0}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.grid.big{grid-template-columns:1fr}.cw>h3{font-size:20px}}
 </style>
@@ -190,7 +191,7 @@ footer{padding:10px 0 50px;text-align:center;color:#77777f;font-size:14px}
 <body>
 <header class="top"><div class="wrap">
   <img src="../assets/executive-motors/logo-wide.png" alt="Executive Motors">
-  <nav><a href="#new">New</a><a href="#ads">Ads</a><a href="site/">Website</a><a href="#ex">Ex</a><a href="#videos">Holiday</a><a href="#jingles">Songs</a><a href="#qr">QR Codes</a><a href="#contract">Contract</a></nav>
+  <nav><a href="#weeks">This week</a><a href="site/">Website</a><a href="#ex">Ex</a><a href="#videos">Holiday</a><a href="#jingles">Songs</a><a href="#qr">QR Codes</a><a href="#contract">Contract</a></nav>
   <button class="snd" id="snd" type="button" aria-label="Play the Executive Motors jingle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M23 9l-6 6M17 9l6 6"/></svg></button>
 </div></header>
 
@@ -198,37 +199,14 @@ footer{padding:10px 0 50px;text-align:center;color:#77777f;font-size:14px}
   <div class="hero">
     <img class="logo rect" src="../assets/executive-motors/logo-stacked.png" alt="Executive Motors">
     <h1>Your <span>Media</span></h1>
-    <p class="lede">Every commercial, ad, song and QR code made for Executive Motors, in one place. Tap anything to watch it, and use the button under it to download it.</p>
+    <p class="lede">Every commercial, ad, song and QR code made for Executive Motors, in one place. New work lands on top every week. Tap anything to watch it, and use the button under it to download it.</p>
     <p class="addr">1364 S Columbia Ave · Campbellsville, KY · 847-778-5789</p>
-    <p class="hb"><a class="btn" href="#new">New commercials</a><a class="btn ghost" href="site/">Your website</a><a class="btn ghost" href="ex/">Talk to Ex</a><a class="btn ghost" href="#contract">Contract</a></p>
+    <p class="hb"><a class="btn" href="#weeks">This week</a><a class="btn ghost" href="site/">Your website</a><a class="btn ghost" href="ex/">Talk to Ex</a><a class="btn ghost" href="#contract">Contract</a></p>
   </div>
 
-  <section id="new">
-    <div class="sh"><div><h2>New <span>Commercials</span></h2><p>Your cars, your name, your songs. Ready to post.</p></div></div>
-    <div class="grid big" id="g0"></div>
-  </section>
+  <div id="weeks"></div>
 
-  <section id="ads">
-    <div class="sh"><div><h2>Pinned Ad &amp; <span>Vehicle Ads</span></h2><p>Each QR code opens that vehicle on your website.</p></div></div>
-    <div class="grid" id="g3"></div>
-  </section>
-
-  <section id="cars">
-    <div class="sh"><div><h2>Car <span>Screens</span></h2><p>Eight tall pictures, sized for stories and reels.</p></div></div>
-    <div class="grid" id="g4"></div>
-  </section>
-
-  <section id="website">
-    <div class="site"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Executive Motors</span></div><iframe src="site/" title="Your website" loading="lazy"></iframe></div>
-    <div><h3>Your <span>Website</span></h3><p style="margin:14px 0 22px;font-size:18px;color:#d6d6dc">It sends every shopper to executivemotorsky.com.</p><a class="btn" href="site/">Open the website</a></div></div>
-  </section>
-
-  <section id="ex">
-    <div class="feature exf"><a class="exp" href="ex/" aria-label="Talk to Ex"><img src="../assets/executive-motors/ex.jpg" alt="Ex, a white character in black sunglasses"></a>
-    <div><h2>Meet <span>Ex</span></h2><p>Your own talking assistant. Tap him and he answers questions about your trucks, financing, test drives, hours and directions.</p><p class="hb l"><a class="btn" href="ex/">Talk to Ex</a><button class="btn ghost" type="button" data-open="meet-ex" data-t="Meet Ex">Watch the video</button><a class="btn ghost" href="../videos/executive-motors/meet-ex.mp4" download="Executive Motors - Meet Ex.mp4">Download</a></p></div></div>
-  </section>
-
-  <section id="holiday"><div class="sh"><div><h2>Holiday <span>Commercials</span></h2><p>Christmas and New Year's, plus jingle videos that work all year.</p></div></div></section>
+  <section id="holiday"><div class="sh"><div><p class="wd">December 2026</p><h2>Holiday <span>Drop</span></h2><p>Christmas and New Year's, plus jingle videos that work all year.</p></div></div></section>
 
   <div class="feature">
     <button class="card" type="button" data-v="choir-finale" data-t="Choir Finale Commercial" aria-label="Play the Choir Finale Commercial">
@@ -262,6 +240,16 @@ footer{padding:10px 0 50px;text-align:center;color:#77777f;font-size:14px}
   <section id="stingers">
     <div class="sh"><div><h2>Hook <span>Stingers</span></h2><p>Short, punchy cuts of the hook. Drop them at the end of any post or video.</p></div><div class="speed"><i></i><i></i><i></i></div></div>
     <div class="grid stingers" id="g2"></div>
+  </section>
+
+  <section id="website">
+    <div class="site"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Executive Motors</span></div><iframe src="site/" title="Your website" loading="lazy"></iframe></div>
+    <div><h3>Your <span>Website</span></h3><p style="margin:14px 0 22px;font-size:18px;color:#d6d6dc">It sends every shopper to executivemotorsky.com.</p><a class="btn" href="site/">Open the website</a></div></div>
+  </section>
+
+  <section id="ex">
+    <div class="feature exf"><a class="exp" href="ex/" aria-label="Talk to Ex"><img src="../assets/executive-motors/ex.jpg" alt="Ex, a white character in black sunglasses"></a>
+    <div><h2>Meet <span>Ex</span></h2><p>Your own talking assistant. Tap him and he answers questions about your trucks, financing, test drives, hours and directions.</p><p class="hb l"><a class="btn" href="ex/">Talk to Ex</a><button class="btn ghost" type="button" data-open="meet-ex" data-t="Meet Ex">Watch the video</button><a class="btn ghost" href="../videos/executive-motors/meet-ex.mp4" download="Executive Motors - Meet Ex.mp4">Download</a></p></div></div>
   </section>
 
   <section id="jingles">
@@ -302,15 +290,9 @@ footer{padding:10px 0 50px;text-align:center;color:#77777f;font-size:14px}
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video player"><div class="box"><video id="mv" playsinline controls></video></div><button class="x" id="mx" type="button" aria-label="Close">×</button><div class="mb"><a class="btn ghost" id="md" download>Download</a></div><div class="nm" id="mn" hidden></div></div>
+<script src="weeks.js?v=1"></script>
 <script>
 const V='../videos/executive-motors/',P='../posters/executive-motors/',A='../assets/executive-motors/';
-const NEW=[
- ['rollin-right',"Rollin' Right",'New','Your showroom, your lineup, and the song made for you.',31,'3/4'],
- ['flagship',"Rollin' Down Columbia",'New','Saturday night cruise with your trucks and classics.',30,'3/4'],
- ['qr-rotation','QR Rotation','Pinned video','Eight cars, each with its price and its own QR code.',15,'9/16'],
- ['rollin-right-wide',"Rollin' Right, wide",'New','Sideways, for YouTube, TV or the website.',31,'16/9']];
-const ADP=[['ad-pin','Pinned ad'],['ad-c10','1969 C10'],['ad-chevy54','1954 Chevy 150'],['ad-hummer','1998 Hummer H1'],['ad-escalade','2024 Escalade ESV']];
-const CAR=[['sc-c10','1969 Chevy C10'],['sc-camry','2016 #18 Camry race car'],['sc-escalade','2024 Escalade ESV'],['sc-chevy54','1954 Chevy 150'],['sc-f450','2016 Ford F-450'],['sc-hummer','1998 Hummer H1'],['sc-x7','2023 BMW X7'],['sc-ct6','2018 Cadillac CT6']];
 const ADS=[
  ['ditch-the-sleigh','Ditch the Sleigh','Christmas','Claymation Santa in aviators and a leather jacket trades the sleigh for an Executive ride.',21],
  ['clay-to-real','Clay to Real','Christmas','Their real cars on the lot turn from clay to real, just in time for the holidays.',31],
@@ -333,9 +315,7 @@ const DL='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="cu
 const esc=t=>t.replace(/"/g,'&quot;');
 const card=([id,t,k,d,s,ar])=>`<div class="cw ${ar=='16/9'?'wide':''}"><button class="card" type="button" data-v="${id}" data-t="${esc(t)}" aria-label="Play ${esc(t)}"><div class="ph" style="aspect-ratio:${ar||'9/16'}"><img src="${P+id}.jpg" alt="" loading="lazy"><video muted playsinline loop preload="none" data-src="${V+id}.mp4"></video><span class="kind${k==='Stinger'?' s':''}">${k}</span><span class="dur">${fmt(s)}</span><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></div></button><h3>${t}</h3><p>${d}</p><a class="dl" href="${V+id}.mp4" download="Executive Motors - ${esc(t)}.mp4">${DL}Download</a></div>`;
 const pic=([id,t])=>`<div class="cw"><a class="pc" href="${A+id}.jpg" aria-label="Open ${esc(t)}"><img src="${A+id}.jpg" alt="${esc(t)}" loading="lazy"></a><h3>${t}</h3><a class="dl" href="${A+id}.jpg" download="Executive Motors - ${esc(t)}.jpg">${DL}Download</a></div>`;
-document.getElementById('g0').innerHTML=NEW.map(card).join('');
-document.getElementById('g3').innerHTML=ADP.map(pic).join('');
-document.getElementById('g4').innerHTML=CAR.map(pic).join('');
+document.getElementById('weeks').innerHTML=WEEKS.map((w,i)=>{const n=['videos','ads','screens'].reduce((a,k)=>a+(w[k]||[]).length,0);return `<section class="week${i?'':' now'}" id="week-${WEEKS.length-i}"><div class="wh"><p class="wd">${i?'':'<b>New</b>'}${w.date}</p><h2>${w.name}</h2><p>${w.note} ${n} pieces.</p></div>${w.videos?`<div class="grid big">${w.videos.map(card).join('')}</div>`:''}${w.ads?`<h3 class="ws">Pinned ad and vehicle ads</h3><p class="wp">Each QR code opens that vehicle on your website.</p><div class="grid">${w.ads.map(pic).join('')}</div>`:''}${w.screens?`<h3 class="ws">Car screens</h3><p class="wp">Tall pictures, sized for stories and reels.</p><div class="grid">${w.screens.map(pic).join('')}</div>`:''}</section>`}).join('');
 document.getElementById('g1').innerHTML=ADS.map(card).join('');
 document.getElementById('g2').innerHTML=VIZ.map(card).join('');
 /* hover/scroll preview (muted) */
