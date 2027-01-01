@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101114">
+<title>Crew Animation Challenge Gallery</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+html{background:#101114;color:#f3f3f5;color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #8ec5ff;outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 20px 56px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+h1{font-size:22px;margin:0;letter-spacing:-.02em}
+.sub{font-size:13px;color:#9da2b0;margin-top:2px}
+.hdr-btns{display:flex;gap:8px;align-items:center}
+header button{background:#22242a;border:1px solid #383b44;border-radius:10px;padding:9px 14px;font-size:14px}
+header button.active{background:#274463;border-color:#8ec5ff;color:#fff}
+.player{width:100%}
+.stage{display:flex;align-items:center;justify-content:center;height:min(70vh,920px);min-height:280px;background:#08090b;border-radius:16px;overflow:hidden}
+video{display:block;width:100%;height:100%;object-fit:contain;background:#000;border:0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:680px;margin:12px auto 0}
+.nav button{min-height:46px;min-width:110px;border:1px solid #3d404a;background:#24262d;border-radius:12px;padding:10px 18px;font-size:16px;font-weight:600}
+#counter{font-size:16px;font-variant-numeric:tabular-nums;color:#d0d2da;white-space:nowrap}
+.info{text-align:center;max-width:780px;margin:14px auto 0;overflow-wrap:anywhere}
+#title{font-size:22px;margin:0 0 4px;line-height:1.25}
+#meta{font-size:15px;margin:0;color:#b9bcc6}
+.aspect-bar{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.aspect-bar button{background:#22242a;border:1px solid #3d404a;border-radius:8px;padding:6px 14px;font-size:14px;font-weight:600}
+.aspect-bar button.active{background:#274463;border-color:#8ec5ff}
+.collection{border-top:1px solid #2b2d34;margin-top:24px;padding-top:8px}
+h2{font-size:20px;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+h2 .cnt{font-size:13px;font-weight:600;color:#9da2b0;background:#1e2026;padding:3px 9px;border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.thumb{display:block;width:100%;min-width:0;text-align:left;padding:0;overflow:hidden;background:#1b1d22;border:2px solid transparent;border-radius:12px;transition:border-color .15s}
+.thumb[aria-current="true"]{border-color:#8ec5ff;background:#222b36}
+.thumb .image{position:relative;display:block;background:#090a0c;height:210px}
+.thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.badge{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.78);border-radius:6px;padding:2px 6px;font-size:11px;font-weight:600}
+.time{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.78);border-radius:6px;padding:2px 6px;font-size:12px;font-variant-numeric:tabular-nums}
+.aud{position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,.78);border-radius:6px;padding:2px 6px;font-size:11px}
+.label{display:block;padding:10px;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.label strong{display:block;font-weight:600;margin-bottom:2px}
+.label span{display:block;color:#a9adb8;font-size:12px}
+@media(max-width:600px){
+ .wrap{padding:12px 12px 36px}
+ .stage{height:58vh;border-radius:10px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Crew Animation Challenge (24 videos)</h1>
+    <div class="sub">Updated Dec 31, 2026 07:55 PM EST</div>
+  </div>
+  <div class="hdr-btns">
+    <button id="pref34" type="button" class="active">Prefer 3:4</button>
+    <button id="pref43" type="button">Prefer 4:3</button>
+    <button id="browse" type="button">Browse all</button>
+  </div>
+</header>
+<main>
+<section class="player" id="player" aria-label="Video player">
+  <div class="stage"><video id="video" controls playsinline webkit-playsinline preload="metadata"></video></div>
+  <nav class="nav">
+    <button id="prev" type="button">&#8249; Previous</button>
+    <span id="counter"></span>
+    <button id="next" type="button">Next &#8250;</button>
+  </nav>
+  <div class="info">
+    <h2 id="title" style="justify-content:center;margin:0 0 4px"></h2>
+    <p id="meta"></p>
+    <div class="aspect-bar">
+      <button id="btn34" type="button">3:4 Portrait</button>
+      <button id="btn43" type="button">4:3 Landscape</button>
+    </div>
+  </div>
+</section>
+<section class="collection" id="collection"></section>
+</main>
+</div>
+<script id="video-data" type="application/json">[
+ {
+  "id": "Major/01_midnight_express",
+  "bot": "Major",
+  "section": "Major Maverick",
+  "title": "01 \u00b7 midnight express",
+  "duration": "40.0 s",
+  "seconds": 40.0,
+  "audio": true,
+  "thumb": "thumbs/Major_01_midnight_express.jpg",
+  "src3x4": "../videos/crew-challenge/Major/01_midnight_express_3x4.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Major/02_lunar_angler",
+  "bot": "Major",
+  "section": "Major Maverick",
+  "title": "02 \u00b7 lunar angler",
+  "duration": "40.0 s",
+  "seconds": 40.0,
+  "audio": true,
+  "thumb": "thumbs/Major_02_lunar_angler.jpg",
+  "src3x4": "../videos/crew-challenge/Major/02_lunar_angler_3x4.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Major/03_paper_garden",
+  "bot": "Major",
+  "section": "Major Maverick",
+  "title": "03 \u00b7 paper garden",
+  "duration": "40.0 s",
+  "seconds": 40.0,
+  "audio": true,
+  "thumb": "thumbs/Major_03_paper_garden.jpg",
+  "src3x4": "../videos/crew-challenge/Major/03_paper_garden_3x4.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Major/04_runaway_jukebox",
+  "bot": "Major",
+  "section": "Major Maverick",
+  "title": "04 \u00b7 runaway jukebox",
+  "duration": "40.0 s",
+  "seconds": 40.0,
+  "audio": true,
+  "thumb": "thumbs/Major_04_runaway_jukebox.jpg",
+  "src3x4": "../videos/crew-challenge/Major/04_runaway_jukebox_3x4.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Major/05_bathysphere",
+  "bot": "Major",
+  "section": "Major Maverick",
+  "title": "05 \u00b7 bathysphere",
+  "duration": "40.0 s",
+  "seconds": 40.0,
+  "audio": true,
+  "thumb": "thumbs/Major_05_bathysphere.jpg",
+  "src3x4": "../videos/crew-challenge/Major/05_bathysphere_3x4.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Biz/biz_L1_spark_B",
+  "bot": "Biz",
+  "section": "Biz",
+  "title": "L1 \u00b7 spark B",
+  "duration": "8.0 s",
+  "seconds": 8.0,
+  "audio": false,
+  "thumb": "thumbs/Biz_biz_L1_spark_B.jpg",
+  "src3x4": "../videos/crew-challenge/Biz/biz_L1_spark_B_3x4.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Biz/biz_L2_spark_to_empire",
+  "bot": "Biz",
+  "section": "Biz",
+  "title": "L2 \u00b7 spark to empire",
+  "duration": "36.0 s",
+  "seconds": 36.01,
+  "audio": true,
+  "thumb": "thumbs/Biz_biz_L2_spark_to_empire.jpg",
+  "src3x4": "../videos/crew-challenge/Biz/biz_L2_spark_to_empire_3x4.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Cody/Cody_01_Lid_Off_Galaxy",
+  "bot": "Cody",
+  "section": "Cody",
+  "title": "01 \u00b7 Lid Off Galaxy",
+  "duration": "18.0 s",
+  "seconds": 18.0,
+  "audio": false,
+  "thumb": "thumbs/Cody_Cody_01_Lid_Off_Galaxy.jpg",
+  "src3x4": "../videos/crew-challenge/Cody/Cody_01_Lid_Off_Galaxy_3x4.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Cody/Cody_03_Chrome_Orchard",
+  "bot": "Cody",
+  "section": "Cody",
+  "title": "03 \u00b7 Chrome Orchard",
+  "duration": "16.0 s",
+  "seconds": 16.0,
+  "audio": false,
+  "thumb": "thumbs/Cody_Cody_03_Chrome_Orchard.jpg",
+  "src3x4": "../videos/crew-challenge/Cody/Cody_03_Chrome_Orchard_3x4.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Cody/Cody_04_Ember_Choir",
+  "bot": "Cody",
+  "section": "Cody",
+  "title": "04 \u00b7 Ember Choir",
+  "duration": "14.0 s",
+  "seconds": 14.0,
+  "audio": false,
+  "thumb": "thumbs/Cody_Cody_04_Ember_Choir.jpg",
+  "src3x4": "../videos/crew-challenge/Cody/Cody_04_Ember_Choir_3x4.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Cody/Cody_05_Stained_Hour",
+  "bot": "Cody",
+  "section": "Cody",
+  "title": "05 \u00b7 Stained Hour",
+  "duration": "18.0 s",
+  "seconds": 18.0,
+  "audio": false,
+  "thumb": "thumbs/Cody_Cody_05_Stained_Hour.jpg",
+  "src3x4": "../videos/crew-challenge/Cody/Cody_05_Stained_Hour_3x4.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Forge/ANIM-01_ember_anvil_vertical",
+  "bot": "Forge",
+  "section": "Forge (Stock Clips + ANIM-01)",
+  "title": "ANIM-01 ember anvil vertical",
+  "duration": "14.0 s",
+  "seconds": 14.0,
+  "audio": false,
+  "thumb": "thumbs/Forge_ANIM-01_ember_anvil_vertical.jpg",
+  "src3x4": "../videos/crew-challenge/Forge/ANIM-01_ember_anvil_vertical.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Forge/AUTO-01_sunset_lot_landscape",
+  "bot": "Forge",
+  "section": "Forge (Stock Clips + ANIM-01)",
+  "title": "AUTO-01 sunset lot landscape",
+  "duration": "6.0 s",
+  "seconds": 6.04,
+  "audio": true,
+  "thumb": "thumbs/Forge_AUTO-01_sunset_lot_landscape.jpg",
+  "src3x4": null,
+  "src4x3": "../videos/crew-challenge/Forge/AUTO-01_sunset_lot_landscape.mp4",
+  "defaultAspect": "4x3"
+ },
+ {
+  "id": "Forge/AUTO-02_chrome_closeup_portrait",
+  "bot": "Forge",
+  "section": "Forge (Stock Clips + ANIM-01)",
+  "title": "AUTO-02 chrome closeup portrait",
+  "duration": "6.0 s",
+  "seconds": 6.04,
+  "audio": true,
+  "thumb": "thumbs/Forge_AUTO-02_chrome_closeup_portrait.jpg",
+  "src3x4": "../videos/crew-challenge/Forge/AUTO-02_chrome_closeup_portrait.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Forge/AUTO-03_keys_handoff_landscape",
+  "bot": "Forge",
+  "section": "Forge (Stock Clips + ANIM-01)",
+  "title": "AUTO-03 keys handoff landscape",
+  "duration": "6.0 s",
+  "seconds": 6.04,
+  "audio": true,
+  "thumb": "thumbs/Forge_AUTO-03_keys_handoff_landscape.jpg",
+  "src3x4": null,
+  "src4x3": "../videos/crew-challenge/Forge/AUTO-03_keys_handoff_landscape.mp4",
+  "defaultAspect": "4x3"
+ },
+ {
+  "id": "Forge/BODY-01_paint_booth_landscape",
+  "bot": "Forge",
+  "section": "Forge (Stock Clips + ANIM-01)",
+  "title": "BODY-01 paint booth landscape",
+  "duration": "6.0 s",
+  "seconds": 6.04,
+  "audio": true,
+  "thumb": "thumbs/Forge_BODY-01_paint_booth_landscape.jpg",
+  "src3x4": null,
+  "src4x3": "../videos/crew-challenge/Forge/BODY-01_paint_booth_landscape.mp4",
+  "defaultAspect": "4x3"
+ },
+ {
+  "id": "Forge/BODY-02_mirror_buff_portrait",
+  "bot": "Forge",
+  "section": "Forge (Stock Clips + ANIM-01)",
+  "title": "BODY-02 mirror buff portrait",
+  "duration": "6.0 s",
+  "seconds": 6.04,
+  "audio": true,
+  "thumb": "thumbs/Forge_BODY-02_mirror_buff_portrait.jpg",
+  "src3x4": "../videos/crew-challenge/Forge/BODY-02_mirror_buff_portrait.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Forge/DOG-01_bubble_bath_portrait",
+  "bot": "Forge",
+  "section": "Forge (Stock Clips + ANIM-01)",
+  "title": "DOG-01 bubble bath portrait",
+  "duration": "6.0 s",
+  "seconds": 6.04,
+  "audio": true,
+  "thumb": "thumbs/Forge_DOG-01_bubble_bath_portrait.jpg",
+  "src3x4": "../videos/crew-challenge/Forge/DOG-01_bubble_bath_portrait.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Forge/DOG-02_slowmo_blowdry_portrait",
+  "bot": "Forge",
+  "section": "Forge (Stock Clips + ANIM-01)",
+  "title": "DOG-02 slowmo blowdry portrait",
+  "duration": "6.0 s",
+  "seconds": 6.04,
+  "audio": true,
+  "thumb": "thumbs/Forge_DOG-02_slowmo_blowdry_portrait.jpg",
+  "src3x4": "../videos/crew-challenge/Forge/DOG-02_slowmo_blowdry_portrait.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Forge/FOOD-01_taco_sizzle_portrait",
+  "bot": "Forge",
+  "section": "Forge (Stock Clips + ANIM-01)",
+  "title": "FOOD-01 taco sizzle portrait",
+  "duration": "6.0 s",
+  "seconds": 6.04,
+  "audio": true,
+  "thumb": "thumbs/Forge_FOOD-01_taco_sizzle_portrait.jpg",
+  "src3x4": "../videos/crew-challenge/Forge/FOOD-01_taco_sizzle_portrait.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Forge/FOOD-02_tortilla_flattop_landscape",
+  "bot": "Forge",
+  "section": "Forge (Stock Clips + ANIM-01)",
+  "title": "FOOD-02 tortilla flattop landscape",
+  "duration": "6.0 s",
+  "seconds": 6.04,
+  "audio": true,
+  "thumb": "thumbs/Forge_FOOD-02_tortilla_flattop_landscape.jpg",
+  "src3x4": null,
+  "src4x3": "../videos/crew-challenge/Forge/FOOD-02_tortilla_flattop_landscape.mp4",
+  "defaultAspect": "4x3"
+ },
+ {
+  "id": "Forge/UNIV-01_mainstreet_fireworks_landscape",
+  "bot": "Forge",
+  "section": "Forge (Stock Clips + ANIM-01)",
+  "title": "UNIV-01 mainstreet fireworks landscape",
+  "duration": "6.0 s",
+  "seconds": 6.04,
+  "audio": true,
+  "thumb": "thumbs/Forge_UNIV-01_mainstreet_fireworks_landscape.jpg",
+  "src3x4": null,
+  "src4x3": "../videos/crew-challenge/Forge/UNIV-01_mainstreet_fireworks_landscape.mp4",
+  "defaultAspect": "4x3"
+ },
+ {
+  "id": "Forge/UNIV-02_neon_flicker_portrait",
+  "bot": "Forge",
+  "section": "Forge (Stock Clips + ANIM-01)",
+  "title": "UNIV-02 neon flicker portrait",
+  "duration": "6.0 s",
+  "seconds": 6.04,
+  "audio": true,
+  "thumb": "thumbs/Forge_UNIV-02_neon_flicker_portrait.jpg",
+  "src3x4": "../videos/crew-challenge/Forge/UNIV-02_neon_flicker_portrait.mp4",
+  "src4x3": null,
+  "defaultAspect": "3x4"
+ },
+ {
+  "id": "Forge/UNIV-03_retro_tv_intro_landscape",
+  "bot": "Forge",
+  "section": "Forge (Stock Clips + ANIM-01)",
+  "title": "UNIV-03 retro tv intro landscape",
+  "duration": "6.0 s",
+  "seconds": 6.04,
+  "audio": true,
+  "thumb": "thumbs/Forge_UNIV-03_retro_tv_intro_landscape.jpg",
+  "src3x4": null,
+  "src4x3": "../videos/crew-challenge/Forge/UNIV-03_retro_tv_intro_landscape.mp4",
+  "defaultAspect": "4x3"
+ }
+]</script>
+<script>
+const ITEMS = JSON.parse(document.getElementById('video-data').textContent);
+const video = document.getElementById('video');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+const counter = document.getElementById('counter');
+const titleEl = document.getElementById('title');
+const metaEl = document.getElementById('meta');
+const btn34 = document.getElementById('btn34');
+const btn43 = document.getElementById('btn43');
+const pref34 = document.getElementById('pref34');
+const pref43 = document.getElementById('pref43');
+const coll = document.getElementById('collection');
+
+let idx = 0;
+let preferredAspect = '3x4';
+let currentAspect = '3x4';
+const thumbEls = [];
+
+function pickAspect(item) {
+  if (preferredAspect === '4x3' && item.src4x3) return '4x3';
+  if (preferredAspect === '3x4' && item.src3x4) return '3x4';
+  return item.src3x4 ? '3x4' : '4x3';
+}
+
+function load(i, aspectOverride) {
+  if (!ITEMS.length) return;
+  idx = (i + ITEMS.length) % ITEMS.length;
+  const it = ITEMS[idx];
+  currentAspect = aspectOverride || pickAspect(it);
+  const src = currentAspect === '4x3' ? (it.src4x3 || it.src3x4) : (it.src3x4 || it.src4x3);
+  video.poster = it.thumb;
+  video.src = src;
+  counter.textContent = (idx + 1) + ' / ' + ITEMS.length;
+  titleEl.textContent = it.title;
+  metaEl.textContent = it.section + ' · ' + it.duration + ' · ' + (it.audio ? 'With audio' : 'Silent') + ' · ' + (currentAspect === '3x4' ? '3:4' : '4:3');
+  btn34.disabled = !it.src3x4;
+  btn43.disabled = !it.src4x3;
+  btn34.classList.toggle('active', currentAspect === '3x4');
+  btn43.classList.toggle('active', currentAspect === '4x3');
+  thumbEls.forEach((el, k) => el.setAttribute('aria-current', k === idx ? 'true' : 'false'));
+}
+
+const sections = [];
+const bySec = new Map();
+ITEMS.forEach((it, i) => {
+  if (!bySec.has(it.section)) { bySec.set(it.section, []); sections.push(it.section); }
+  bySec.get(it.section).push({ it, i });
+});
+sections.forEach(sec => {
+  const list = bySec.get(sec);
+  const h = document.createElement('h2');
+  h.innerHTML = sec + ' <span class="cnt">' + list.length + '</span>';
+  coll.appendChild(h);
+  const g = document.createElement('div');
+  g.className = 'grid';
+  list.forEach(({ it, i }) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'thumb';
+    const formats = [it.src3x4 ? '3:4' : null, it.src4x3 ? '4:3' : null].filter(Boolean).join(' + ');
+    b.innerHTML = '<span class="image"><img loading="lazy" src="' + it.thumb + '" alt=""><span class="badge">' + formats + '</span><span class="aud">' + (it.audio ? '🔊' : '🔇') + '</span><span class="time">' + it.duration + '</span></span><span class="label"><strong>' + it.title + '</strong><span>' + it.bot + '</span></span>';
+    b.addEventListener('click', () => { load(i); window.scrollTo({ top: 0, behavior: 'smooth' }); video.play().catch(()=>{}); });
+    g.appendChild(b);
+    thumbEls[i] = b;
+  });
+  coll.appendChild(g);
+});
+
+prevBtn.addEventListener('click', () => load(idx - 1));
+nextBtn.addEventListener('click', () => load(idx + 1));
+btn34.addEventListener('click', () => load(idx, '3x4'));
+btn43.addEventListener('click', () => load(idx, '4x3'));
+pref34.addEventListener('click', () => { preferredAspect = '3x4'; pref34.classList.add('active'); pref43.classList.remove('active'); load(idx); });
+pref43.addEventListener('click', () => { preferredAspect = '4x3'; pref43.classList.add('active'); pref34.classList.remove('active'); load(idx); });
+document.getElementById('browse').addEventListener('click', () => coll.scrollIntoView({ behavior: 'smooth' }));
+if (ITEMS.length) load(0);
+</script>
+</body>
+</html>
