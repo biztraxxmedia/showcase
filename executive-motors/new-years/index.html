@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Executive Motors, New Year's QR Rotation</title>
+<meta property="og:title" content="Executive Motors, New Year's QR Rotation"><meta property="og:image" content="https://biztraxxmedia.github.io/showcase/posters/executive-motors/new-years-qr-rotation.jpg">
+<style>*{box-sizing:border-box}body{margin:0;background:#0b0809;color:#fff;font:500 18px/1.45 system-ui,-apple-system,sans-serif;text-align:center}main{max-width:460px;margin:auto;padding:24px 18px 48px}img{display:block;width:170px;margin:0 auto 14px}h1{font-size:26px;line-height:1.15;margin:0 0 18px}video{display:block;width:100%;max-height:60vh;border-radius:12px;background:#000}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:16px;border:0;border-radius:12px;background:#b3161f;color:#fff;font:700 20px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer}.b[disabled]{opacity:.7}.g{background:#2a2325;font-size:17px;min-height:50px}p{margin:14px 0 0;color:#d8ced0;font-size:16px}:focus-visible{outline:3px solid #fff;outline-offset:3px}</style></head><body><main>
+<img src="../../assets/executive-motors/logo-stacked.png" alt="Executive Motors"><h1>New Year's QR Rotation</h1>
+<video src="../../videos/executive-motors/new-years-qr-rotation.mp4" poster="../../posters/executive-motors/new-years-qr-rotation.jpg" controls playsinline preload="none"></video>
+<button class="b" id="s">Save video</button><p id="m" aria-live="polite">27.6 MB, 30 seconds.</p>
+<a class="b g" href="../downloads/Executive-Motors-New-Years-QR-Rotation.zip" download>Download as a zip</a>
+</main><script>
+const U='../../videos/executive-motors/new-years-qr-rotation.mp4',N='Executive Motors - New Years QR Rotation.mp4',s=document.getElementById('s'),m=document.getElementById('m');let f=null;
+const canShare=x=>/iPhone|iPad|iPod|Android|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>0&&navigator.canShare&&navigator.canShare({files:[x]});
+async function give(){if(canShare(f)){try{await navigator.share({files:[f]});m.textContent='Done. If it is not in your photos, tap Save video again.'}catch(e){if(e.name!='AbortError')file()}}else file()}
+function file(){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=N;document.body.append(a);a.click();a.remove();m.textContent='Saved to your downloads.'}
+s.onclick=async()=>{if(f)return give();s.disabled=true;try{const r=await fetch(U);if(!r.ok)throw 0;const T=+r.headers.get('content-length')||27585630,R=r.body.getReader(),c=[];let g=0;for(;;){const{done,value}=await R.read();if(done)break;c.push(value);g+=value.length;s.textContent='Getting it ready, '+Math.min(99,Math.round(g/T*100))+'%'}f=new File(c,N,{type:'video/mp4'});s.disabled=false;if(canShare(f)){s.textContent='Save video';m.textContent='Ready. Tap Save video one more time, then pick Save Video.'}else{s.textContent='Save video';file()}}catch(e){s.disabled=false;s.textContent='Try again';m.textContent='That did not work. Try again, or use the zip.'}};
+</script></body></html>
