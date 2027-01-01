@@ -3,6 +3,11 @@
    ads and screens: [file name, title]   file: assets/executive-motors/NAME.jpg
    Shapes: '3/4' upright, '9/16' phone, '16/9' wide. Leave out any part a week does not have. Never delete an old week, it just moves down. */
 const WEEKS=[
+ {date:'December 31, 2026',name:'The Everyday Executive Treatment',note:'Same songs, same look, all regular cars, trucks and SUVs off your lot.',
+  videos:[
+   ['everyday-qr-rotation','New Year\'s QR Rotation, everyday rides','Pinned video','Fourteen regular cars, trucks and SUVs, each with its price and its own QR code.',30,'9/16'],
+   ['everyday-rollin-right',"Rollin' Right, everyday rides",'Commercial','Your regular lineup, same song.',31,'3/4'],
+   ['everyday-columbia',"Rollin' Down Columbia, everyday rides",'Commercial','Same Saturday night cruise, regular cars and trucks.',30,'3/4']]},
  {date:'December 31, 2026',name:'Your first drop',note:'Your cars, your name, your song. Ready to post.',
   videos:[
    ['rollin-right',"Rollin' Right",'Commercial','Your showroom, your lineup, and the song made for you.',31,'3/4'],
